@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تأیید سفارش | فروشگاه پوشاک</title>
+  <meta name="description" content="صفحهٔ تأیید سفارش — سفارش شما ثبت شد؛ این سفارش فقط در مرورگر شما ثبت شده و مبلغی دریافت نشده است..">
+  <meta name="theme-color" content="#0e1827">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23484bdc'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <link rel="preload" href="assets/fonts/Vazirmatn-VF.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script>
+    // انیمیشن ورود فقط وقتی اجرا می‌شود که جاوااسکریپت فعال باشد و کاربر «کاهش حرکت» نخواسته باشد.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-anim');
+    }
+  </script>
+</head>
+<body data-shop-page="confirmation">
+  <!-- پس‌زمینهٔ تزئینی (اورب‌های شناور با GSAP — port از pay-cloth) -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-glow"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <main class="checkout">
+
+    <!-- دکمهٔ «برگشت به سبد خرید» در گوشهٔ بالا-راست صفحه
+         (shadcn/ui Button — variant: ghost، size: sm — همان دکمهٔ مخزن pay-cloth)
+         برای رفتن مستقیم به صفحهٔ سبد خرید، روی همین دکمه data-cart-url="cart.html" بگذارید. -->
+    <div class="checkout__topbar">
+      <button class="button button--ghost button--sm back-cart" type="button" id="back-to-cart-btn" data-slot="button" data-variant="ghost" data-size="sm" data-cart-url="../shop/?cart=1" data-back-to-cart data-anim>
+        <span class="button__sheen" aria-hidden="true"></span>
+        <span class="button__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M5 12h14"/>
+            <path d="m12 5 7 7-7 7"/>
+          </svg>
+        </span>
+        <span class="button__label">برگشت به سبد خرید</span>
+      </button>
+    </div>
+
+    <header class="checkout__header">
+      <h1 class="checkout__title" data-anim>تأیید</h1>
+      <span class="separator separator--center" aria-hidden="true"><span class="separator-fill"></span><span class="separator-dot"></span></span>
+    </header>
+
+    <!-- نوار مراحل (راست‌به‌چپ) — مرحله‌های ۱ تا ۳ انجام شده‌اند و با کلیک به صفحهٔ قبل برمی‌گردند
+         برای هر مرحله می‌توانید آدرس صفحهٔ مربوطه را در data-step-url بگذارید
+         (مثلاً data-step-url="cart.html" / "checkout.html" / "payment.html")؛
+         اگر خالی بماند، دکمه با تاریخچهٔ مرورگر به صفحهٔ قبلی برمی‌گردد. -->
+    <nav class="stepper" aria-label="مراحل خرید">
+      <ol class="stepper__list">
+        <li class="step is-done" data-step="1">
+          <span class="step-link" aria-hidden="true"><span class="step-link-fill"></span></span>
+          <button class="step-target" type="button" data-step-target="1" data-step-url="../shop/?cart=1" aria-label="بازگشت به مرحلهٔ سبد خرید">
+            <span class="step-node"><span class="step-circle">۱</span></span>
+            <span class="step-label">سبد خرید</span>
+          </button>
+        </li>
+        <li class="step is-done" data-step="2">
+          <span class="step-link" aria-hidden="true"><span class="step-link-fill"></span></span>
+          <span class="step-target step-target--static">
+            <span class="step-node"><span class="step-circle">۲</span></span>
+            <span class="step-label">اطلاعات</span>
+          </span>
+        </li>
+        <li class="step is-done" data-step="3">
+          <span class="step-link" aria-hidden="true"><span class="step-link-fill"></span></span>
+          <span class="step-target step-target--static">
+            <span class="step-node"><span class="step-circle">۳</span></span>
+            <span class="step-label">پرداخت</span>
+          </span>
+        </li>
+        <li class="step is-current" data-step="4" aria-current="step">
+          <span class="step-link" aria-hidden="true"><span class="step-link-fill"></span></span>
+          <!-- مرحلهٔ جاری قابل کلیک نیست -->
+          <span class="step-target step-target--static">
+            <span class="step-node"><span class="step-circle">۴</span></span>
+            <span class="step-label">تأیید</span>
+          </span>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- مرحله ۴: تأیید سفارش -->
+    <section class="step-panel" data-step="4" aria-labelledby="success-title">
+      <div class="card" data-slot="card" data-anim>
+        <div class="card-content card-content--center" data-slot="card-content">
+          <div class="success">
+            <div class="success__icon-wrap">
+              <div class="success__icon" aria-hidden="true">
+                <svg viewBox="0 0 52 52" focusable="false">
+                  <circle class="success__circle" cx="26" cy="26" r="24" />
+                  <path class="success__check" d="M14.5 27.5l7.5 7.5 15.5-17" />
+                </svg>
+              </div>
+              <!-- ذرات موفقیت (با GSAP از مرکز تیک به بیرون پخش می‌شوند) -->
+              <div class="particles" aria-hidden="true"></div>
+            </div>
+            <span class="badge badge--success" data-slot="badge" data-anim-item>سفارش آزمایشی</span>
+            <h2 class="success__title" id="success-title" data-anim-item>سفارش شما ثبت شد</h2>
+            <p class="success__text" data-anim-item>این سفارش فقط در مرورگر شما ثبت شده و مبلغی دریافت نشده است.</p>
+          </div>
+
+          <ul id="confirmed-items" aria-label="اقلام سفارش"></ul>
+          <dl class="summary">
+            <div class="summary__row"><dt>روش پرداخت آزمایشی</dt><dd id="confirmed-method">—</dd></div>
+            <div class="summary__row">
+              <dt>شماره سفارش</dt>
+              <dd id="order-number" dir="ltr">—</dd>
+            </div>
+            <div class="summary__row">
+              <dt>مبلغ کالاها</dt>
+              <dd><b data-count="0" data-amount="subtotal">—</b> <small>تومان</small></dd>
+            </div>
+            <div class="summary__row">
+              <dt>هزینه ارسال</dt>
+              <dd><b data-count="0" data-amount="shipping">—</b> <small>تومان</small></dd>
+            </div>
+            <div class="summary__row summary__row--total">
+              <dt>مبلغ قابل پرداخت</dt>
+              <dd><b data-count="0" data-amount="total">—</b> <small>تومان</small></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="button button--outline" href="../shop/">ادامه خرید</a>
+        <a class="button button--ghost" href="../">صفحه اصلی</a>
+        <!-- دکمهٔ اصلی پایین صفحه (shadcn/ui Button — variant: default، size: default)
+             با کلیک، اگر data-order-url تنظیم شده باشد به صفحهٔ جزئیات سفارش می‌رود؛
+             در غیر این صورت خلاصهٔ سفارش در همین صفحه برجسته می‌شود.
+             مثال: data-order-url="order.html" -->
+        <button class="button button--primary" type="button" id="view-order-btn" data-slot="button" data-variant="default" data-size="default" data-view-order data-order-url="" data-anim>
+          <span class="button__sheen" aria-hidden="true"></span>
+          <span class="button__label">مشاهده سفارش</span>
+          <span class="button__icon button__icon--end" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M19 12H5"/>
+              <path d="m12 19-7-7 7-7"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <p class="sr-only" id="live-region" aria-live="polite">سفارش شما ثبت شد. این سفارش فقط در مرورگر شما ثبت شده و مبلغی دریافت نشده است..</p>
+  </main>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="../shop/products.js"></script>
+  <script src="../flow.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
