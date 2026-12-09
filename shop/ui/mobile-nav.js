@@ -12,7 +12,7 @@
   };
   const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`;
 
-  const homeItem = `<a class="mobile-nav-item" href="../">
+  const homeItem = `<a class="mobile-nav-item" href="../index.html">
     <span class="mobile-nav-icon">${icon('home')}</span>
     <span class="mobile-nav-label">خانه</span>
   </a>`;

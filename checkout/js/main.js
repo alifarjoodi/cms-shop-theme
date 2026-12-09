@@ -417,7 +417,7 @@
     if (busy) return;
 
     if (!window.ShopFlow || !window.ShopFlow.lines || !window.ShopFlow.lines.length) {
-      window.location.assign('../shop/?cart=1');
+      window.location.assign('../shop/index.html?cart=1');
       return;
     }
 
@@ -439,7 +439,7 @@
     if (label) label.textContent = continueBtn.getAttribute('data-loading-text') || 'در حال بررسی…';
 
     try { window.ShopFlow.markValidated(); } catch (error) { /* حافظه در دسترس نبود؛ ادامه مسدود نمی‌شود. */ }
-    window.location.assign('../payment/');
+    window.location.assign('../payment/index.html');
   });
 
   form.addEventListener('input', function (event) {

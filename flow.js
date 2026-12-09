@@ -31,9 +31,9 @@
   };
   const redirect = (path) => location.replace(path);
 
-  if (page === 'confirmation' && !order) redirect('../shop/');
-  if (page !== 'confirmation' && !lines.length) redirect('../shop/?cart=1');
-  else if (page === 'payment' && !validated(lines)) redirect('../checkout/');
+  if (page === 'confirmation' && !order) redirect('../shop/index.html');
+  if (page !== 'confirmation' && !lines.length) redirect('../shop/index.html?cart=1');
+  else if (page === 'payment' && !validated(lines)) redirect('../checkout/index.html');
 
   window.ShopFlow = {
     lines,
@@ -103,8 +103,8 @@
     const button = document.querySelector('#payBtn');
     button.addEventListener('click', () => {
       const current = cart();
-      if (!current.length) return redirect('../shop/?cart=1');
-      if (!validated(current) || signature(current) !== signature(lines)) return redirect('../checkout/');
+      if (!current.length) return redirect('../shop/index.html?cart=1');
+      if (!validated(current) || signature(current) !== signature(lines)) return redirect('../checkout/index.html');
       const method = document.querySelector('input[name="pay-method"]:checked')?.value;
       if (!Object.hasOwn(methods, method)) return;
       button.disabled = true;
@@ -117,7 +117,7 @@
         sessionStorage.removeItem(validationKey);
         localStorage.removeItem(cartKey);
       } catch { /* storage blocked — still continue to confirmation */ }
-      redirect('../confirmation/');
+      redirect('../confirmation/index.html');
     });
   }
 
