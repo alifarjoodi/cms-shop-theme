@@ -756,7 +756,7 @@
       return;
     }
 
-    ShopFlow.markValidated();
+    try { ShopFlow.markValidated(); } catch (error) { /* storage unavailable — never block payment */ }
     location.assign("../payment/");
   });
 

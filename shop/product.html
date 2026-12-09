@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="products.js" defer></script>
   <script src="product.js" defer></script>
+  <script src="ui/nav-drop.js" defer></script>
   <script src="vendor/gsap.min.js" defer></script>
   <script src="ui/mobile-nav.js" defer></script>
   <script src="ui/quick-buy.js" defer></script>
@@ -40,6 +41,16 @@
       <nav class="site-nav" aria-label="منوی اصلی">
         <a href="../">صفحه اصلی</a>
         <a href="index.html#catalog" aria-current="page">محصولات</a>
+        <div class="site-nav-drop">
+          <button type="button" class="site-nav-drop-btn" aria-expanded="false" aria-controls="site-categories">دسته‌بندی‌ها <svg><use href="#i-down"/></svg></button>
+          <div class="site-nav-drop-menu" id="site-categories">
+            <a href="./?audience=men"><img src="assets/basic.webp" alt="" />مردانه</a>
+            <a href="./?audience=women"><img src="assets/smile.webp" alt="" />زنانه</a>
+            <a href="./?audience=kids"><img src="assets/kids.webp" alt="" />بچه‌گانه</a>
+            <a href="./?type=tee"><img src="assets/oversize.webp" alt="" />تیشرت</a>
+            <a href="./?type=hoodie"><img src="assets/hoodie.webp" alt="" />هودی و سویشرت</a>
+          </div>
+        </div>
       </nav>
       <div class="header-tools">
         <a class="icon-button" href="index.html#catalog" aria-label="بازگشت به آرشیو محصولات" title="بازگشت به آرشیو"><svg><use href="#i-left"/></svg></a>

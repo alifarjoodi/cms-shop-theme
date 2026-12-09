@@ -7,6 +7,7 @@
   <title>آرشیو محصولات | SAKAW</title>
   <link rel="stylesheet" href="styles.css">
   <script src="products.js" defer></script>
+  <script src="ui/nav-drop.js" defer></script>
   <script src="app.js" defer></script>
   <script src="vendor/gsap.min.js" defer></script>
   <script src="ui/mobile-nav.js" defer></script>
@@ -40,7 +41,16 @@
       <nav class="site-nav" aria-label="منوی اصلی">
         <a href="../">صفحه اصلی</a>
         <a href="#catalog" aria-current="page">محصولات</a>
-        <button type="button" id="categories-shortcut" aria-controls="filters">دسته‌بندی‌ها <svg><use href="#i-down"/></svg></button>
+        <div class="site-nav-drop">
+          <button type="button" class="site-nav-drop-btn" aria-expanded="false" aria-controls="site-categories">دسته‌بندی‌ها <svg><use href="#i-down"/></svg></button>
+          <div class="site-nav-drop-menu" id="site-categories">
+            <a href="./?audience=men"><img src="assets/basic.webp" alt="" />مردانه</a>
+            <a href="./?audience=women"><img src="assets/smile.webp" alt="" />زنانه</a>
+            <a href="./?audience=kids"><img src="assets/kids.webp" alt="" />بچه‌گانه</a>
+            <a href="./?type=tee"><img src="assets/oversize.webp" alt="" />تیشرت</a>
+            <a href="./?type=hoodie"><img src="assets/hoodie.webp" alt="" />هودی و سویشرت</a>
+          </div>
+        </div>
       </nav>
       <div class="header-tools">
         <button class="icon-button header-cart" type="button" aria-label="سبد خرید" aria-controls="cart"><svg><use href="#i-bag"/></svg><span class="cart-count" data-cart-count hidden></span></button>
