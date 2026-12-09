@@ -481,6 +481,10 @@
     init: init,
     close: close,
     reset: reset,
-    isProvince: function (value) { return !!findExact(provinces, value); }
+    isProvince: function (value) { return !!findExact(provinces, value); },
+    isCity: function (value, provinceValue) {
+      var province = findExact(provinces, provinceValue);
+      return !!province && !!findExact(province.cities, value);
+    }
   };
 })(window, document);
