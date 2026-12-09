@@ -73,8 +73,14 @@ test('checkout, payment and confirmation navigation use explicit files', () => {
   assert.match(source('checkout/js/main.js'), /location\.assign\('\.\.\/payment\/index\.html'\)/);
 });
 
+test('homepage account icon opens the account settings page', () => {
+  const html = source('index.html');
+  assert.match(html, /class="icon-btn account-link" href="account\/index\.html" aria-label="حساب کاربری"/);
+  assert.ok(fs.existsSync(path.join(root, 'account/index.html')));
+});
+
 test('page links and step URLs do not rely on directory indexes', () => {
-  const files = ['index.html', 'shop/index.html', 'shop/product.html', 'checkout/index.html', 'payment/index.html', 'confirmation/index.html'];
+  const files = ['index.html', 'account/index.html', 'shop/index.html', 'shop/product.html', 'checkout/index.html', 'payment/index.html', 'confirmation/index.html'];
   for (const file of files) {
     const html = source(file).replace(/<!--[\s\S]*?-->/g, '');
     const links = html.matchAll(/(?:href|data-(?:cart|step)-url)="([^"]+)"/g);
