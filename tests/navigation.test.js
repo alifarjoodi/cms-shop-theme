@@ -111,3 +111,16 @@ test('header category links open the categories list page', () => {
   }
   assert.equal(new Set(rows).size, rows.length, 'category rows must not repeat');
 });
+
+test('homepage footer replaces payment methods with local demo trust badges', () => {
+  const footer = source('index.html').match(/<footer\b[\s\S]*?<\/footer>/)[0];
+  assert.doesNotMatch(footer, /footer-payment|payment-badge|روش‌های پرداخت/);
+  assert.match(footer, /class="footer-trust"/);
+  assert.match(footer, /aria-describedby="trust-note"/);
+  assert.match(footer, /تأییدیهٔ واقعی متصل نشده است/);
+  for (const asset of ['assets/enamad.svg', 'assets/shaparak.svg']) {
+    assert.ok(footer.includes(`src="${asset}"`));
+    assert.ok(fs.existsSync(path.join(root, asset)));
+  }
+  assert.match(source('style.css'), /\.footer-trust\s*\{[^}]*justify-self:\s*end/);
+});
