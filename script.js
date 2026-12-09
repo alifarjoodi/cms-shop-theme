@@ -20,7 +20,7 @@ tabs.forEach((tab) => tab.addEventListener('click', () => {
 }));
 for (const [label, query] of [['جست‌وجو', 'search=1'], ['علاقه‌مندی‌ها', 'favorites=1'], ['سبد خرید', 'cart=1']]) {
   document.querySelector(`[aria-label="${label}"]`).addEventListener('click', () => {
-    location.assign(`shop/?${query}`);
+    location.assign(`shop/index.html?${query}`);
   });
 }
   const nav = document.querySelector('#nav');

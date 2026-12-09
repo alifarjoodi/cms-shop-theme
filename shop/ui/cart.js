@@ -347,7 +347,7 @@
   });
 
   root.querySelector('[data-cart-checkout]').addEventListener('click', () => {
-    if (cart.length) location.href = '../checkout/';
+    if (cart.length) location.href = '../checkout/index.html';
   });
 
   if (new URLSearchParams(location.search).get('cart') === '1') open();
