@@ -145,27 +145,6 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
   transition: background .2s ease, color .2s ease;
 }
 .nav-drop a:hover { background: var(--bg-2); color: #fff; }
-.nav-drop--cats { min-width: 0; padding: 10px; flex-direction: row; gap: 8px; }
-.nav-cat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
-  width: 78px;
-  text-align: center;
-  font-size: 11.5px !important;
-  line-height: 1.4;
-}
-.nav-cat img {
-  width: 62px;
-  height: 78px;
-  object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  transition: transform .2s ease, border-color .2s ease;
-}
-.nav-cat:hover img { transform: translateY(-3px); border-color: var(--purple); }
-
 .header-actions { display: flex; align-items: center; gap: 18px; }
 .icon-btn {
   display: grid;
@@ -341,6 +320,25 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
   font-weight: 600;
   margin-bottom: 26px;
 }
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.section-head .section-title { margin-bottom: 0; }
+.section-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--purple);
+  transition: color .2s ease, gap .2s ease;
+}
+.section-more:hover { color: #a79cff; gap: 9px; }
+.section-more svg { flex: none; }
 .chev-p { color: var(--purple); font-weight: 700; margin-right: 2px; }
 
 /* ---------- Categories ---------- */
@@ -542,9 +540,6 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
     border-radius: 0;
   }
   .nav-drop a { padding: 8px 12px; font-size: 12.5px; }
-  .nav-drop--cats { flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 4px 0 8px; }
-  .nav-cat { width: 64px; font-size: 10.5px !important; }
-  .nav-cat img { width: 52px; height: 66px; }
   .burger { display: grid; }
   .header-actions .icon-btn:not(.burger):not(.account-link) { display: none; }
   .header-actions .account-link { display: grid; width: 36px; height: 36px; }
