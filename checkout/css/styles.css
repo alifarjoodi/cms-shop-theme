@@ -779,6 +779,67 @@ button.step-target:not(.step-target--static):active .step-circle {
 }
 
 /* ------------------------------------------------------------------
+   اقلام سبد خرید در صفحهٔ تسویه حساب
+   ------------------------------------------------------------------ */
+.checkout-items {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.checkout-item {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.875rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px dashed var(--border);
+}
+
+.checkout-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.checkout-item img {
+  display: block;
+  width: 3.5rem;
+  height: 4.5rem;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background-color: var(--muted);
+}
+
+.checkout-item__info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.checkout-item__title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.checkout-item__meta {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+.checkout-item__price {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------
    خلاصهٔ اطلاعات (مرحلهٔ پرداخت و تأیید)
    ------------------------------------------------------------------ */
 .summary {
