@@ -19,12 +19,28 @@
 
       <nav class="nav" id="nav">
         <a href="./" class="nav-link active">خانه</a>
-        <a href="#custom" class="nav-link">سفارشی
-          <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </a>
-        <a href="shop/" class="nav-link">محصولات
-          <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </a>
+        <div class="nav-item">
+          <button type="button" class="nav-link nav-drop-btn" aria-expanded="false" aria-controls="drop-custom">سفارشی
+            <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-drop" id="drop-custom">
+            <a href="#custom">طرح‌های آماده</a>
+            <a href="#design">طرح دلخواه شما</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-link nav-drop-btn" aria-expanded="false" aria-controls="drop-cats">دسته‌بندی‌ها
+            <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-drop nav-drop--cats" id="drop-cats">
+            <a class="nav-cat" href="shop/?audience=men"><img src="shop/assets/basic.webp" alt="" />مردانه</a>
+            <a class="nav-cat" href="shop/?audience=women"><img src="shop/assets/smile.webp" alt="" />زنانه</a>
+            <a class="nav-cat" href="shop/?audience=kids"><img src="shop/assets/kids.webp" alt="" />بچه‌گانه</a>
+            <a class="nav-cat" href="shop/?type=tee"><img src="shop/assets/oversize.webp" alt="" />تیشرت</a>
+            <a class="nav-cat" href="shop/?type=hoodie"><img src="shop/assets/hoodie.webp" alt="" />هودی و سویشرت</a>
+          </div>
+        </div>
+        <a href="shop/" class="nav-link">محصولات</a>
       </nav>
 
       <div class="header-actions">
@@ -96,13 +112,13 @@
           <img src="assets/cat-kids.jpg" alt="بچه‌گانه" />
           <span>بچه‌گانه</span>
         </a>
-        <a href="shop/" class="cat-card">
-          <img src="assets/cat-1.jpg" alt="دسته‌بندی" />
-          <span>دسته‌بندی</span>
+        <a href="shop/?type=tee" class="cat-card">
+          <img src="assets/prod-2.jpg" alt="تیشرت" />
+          <span>تیشرت</span>
         </a>
-        <a href="shop/" class="cat-card">
-          <img src="assets/cat-2.jpg" alt="دسته‌بندی" />
-          <span>دسته‌بندی</span>
+        <a href="shop/?type=hoodie" class="cat-card">
+          <img src="assets/prod-3.jpg" alt="هودی و سویشرت" />
+          <span>هودی و سویشرت</span>
         </a>
       </div>
     </section>
@@ -129,7 +145,7 @@
     </section>
 
     <!-- ================= YOUR OWN DESIGN ================= -->
-    <section class="container section feature reverse">
+    <section class="container section feature reverse" id="design">
       <div class="feature-img-wrap">
         <img src="assets/design.jpg" alt="تیشرت با طرح دلخواه شما" />
       </div>

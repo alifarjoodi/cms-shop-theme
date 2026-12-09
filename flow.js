@@ -22,7 +22,10 @@
   const page = document.body.dataset.shopPage;
   const lines = cart();
   const order = read(sessionStorage, orderKey);
-  const validated = (current) => sessionStorage.getItem(validationKey) === signature(current);
+  const validated = (current) => {
+    try { return sessionStorage.getItem(validationKey) === signature(current); }
+    catch { return true; } // storage blocked — never trap the user off payment
+  };
   const redirect = (path) => location.replace(path);
   if (page === 'confirmation' && !order) redirect('../shop/');
   if (page !== 'confirmation' && !lines.length) redirect('../shop/?cart=1');
@@ -30,7 +33,9 @@
 
   window.ShopFlow = {
     order,
-    markValidated() { sessionStorage.setItem(validationKey, signature(lines)); },
+    markValidated() {
+      try { sessionStorage.setItem(validationKey, signature(lines)); } catch { /* storage blocked */ }
+    },
   };
 
   const money = (amount) => Number(amount).toLocaleString('fa-IR');
@@ -53,10 +58,15 @@
       const method = document.querySelector('input[name="pay-method"]:checked')?.value;
       if (!Object.hasOwn(methods, method)) return;
       button.disabled = true;
-      const id = `SK-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
-      sessionStorage.setItem(orderKey, JSON.stringify({ id, method, ...totals(current), lines: current }));
-      sessionStorage.removeItem(validationKey);
-      localStorage.removeItem(cartKey);
+      const token = crypto.randomUUID
+        ? crypto.randomUUID()
+        : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+      const id = `SK-${token.slice(0, 8).toUpperCase()}`;
+      try {
+        sessionStorage.setItem(orderKey, JSON.stringify({ id, method, ...totals(current), lines: current }));
+        sessionStorage.removeItem(validationKey);
+        localStorage.removeItem(cartKey);
+      } catch { /* storage blocked — still continue to confirmation */ }
       redirect('../confirmation/');
     });
   }

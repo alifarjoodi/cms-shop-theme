@@ -36,18 +36,11 @@ function emitUiSync() {
 function showFilters(open) {
   filters.hidden = !open;
   toggle.setAttribute('aria-expanded', String(open));
-  $('categories-shortcut').setAttribute('aria-expanded', String(open));
   emitUiSync();
 }
 showFilters(desktop.matches);
 desktop.addEventListener('change', ({ matches }) => showFilters(matches));
 toggle.addEventListener('click', () => showFilters(filters.hidden));
-$('categories-shortcut').addEventListener('click', () => {
-  showFilters(true);
-  const categories = filters.querySelector('details');
-  categories.open = true;
-  categories.querySelector('summary').focus();
-});
 $('search-shortcut').addEventListener('click', () => search.focus());
 
 function normalize(value) {
@@ -236,7 +229,11 @@ window.addEventListener('sakaw:nav-action', (event) => {
 const params = new URLSearchParams(location.search);
 const audience = params.get('audience');
 const category = [...form.querySelectorAll('[name=audience]')].find((box) => box.value === audience);
-if (category) { category.checked = true; $('all-products').checked = false; active.audience = [audience]; }
+const type = params.get('type');
+const typeBox = [...form.querySelectorAll('[name=type]')].find((box) => box.value === type);
+if (category || typeBox) $('all-products').checked = false;
+if (category) { category.checked = true; active.audience = [audience]; }
+if (typeBox) { typeBox.checked = true; active.type = [type]; }
 if (params.get('favorites') === '1') setFavoriteMode(true);
 if (params.get('filters') === 'open') showFilters(true);
 
