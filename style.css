@@ -456,52 +456,47 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
   margin-top: 70px;
   background: linear-gradient(135deg, #7a6cf5 0%, #5a4de0 100%);
   border-radius: 28px 28px 0 0;
-  padding: 30px 24px 26px;
-  text-align: center;
+  padding: 48px 52px 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 48px;
+  text-align: right;
 }
-.footer-contact {
-  display: inline-flex;
+.footer-info { max-width: 620px; }
+.footer-brand { display: inline-block; font-size: 28px; font-weight: 900; line-height: 1; }
+.footer-brand span { color: var(--yellow); }
+.footer-description {
+  max-width: 480px;
+  margin-top: 18px;
+  color: rgba(255, 255, 255, .85);
+  font-size: 14px;
+  line-height: 2;
+}
+.footer-nav { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 24px; }
+.footer-nav a { font-size: 13px; font-weight: 600; }
+.footer-nav a:hover { color: var(--yellow); }
+.footer-nav a:focus-visible, .footer-brand:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 2px; }
+.copyright { margin-top: 32px; font-size: 12px; color: rgba(255, 255, 255, .7); }
+.footer-payment { align-self: start; }
+.footer-payment h2 { font-size: 16px; font-weight: 800; }
+.footer-payment > p { margin-top: 8px; font-size: 12px; color: rgba(255, 255, 255, .78); }
+.payment-badges { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.payment-badge {
+  width: 112px;
+  min-height: 96px;
+  padding: 15px 8px;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .12);
+  display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-}
-.footer-contact p {
-  display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 15px;
-  font-weight: 500;
-  color: #fff;
-}
-.footer-icon {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-}
-.marketplaces {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 760px;
-  margin: 0 auto 34px;
-}
-.mp { font-size: 20px; font-weight: 700; letter-spacing: .5px; }
-.mp.tokopedia { color: #42b549; }
-.mp.shopee { color: #ee4d2d; }
-.mp.lazada { color: #ff4d8d; }
-
-.footer-panel h4 {
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: 0;
-  margin-bottom: 10px;
-}
-.footer-mail { font-size: 13px; color: rgba(255, 255, 255, .75); margin-bottom: 18px; }
-.copyright {
-  margin-top: 22px;
+  justify-content: center;
+  gap: 9px;
   font-size: 11px;
-  color: rgba(255, 255, 255, .55);
+  font-weight: 600;
 }
+.footer-payment small { display: block; margin-top: 12px; font-size: 11px; color: rgba(255, 255, 255, .72); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
@@ -560,7 +555,8 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
   .feature.reverse .feature-img-wrap { order: -1; }
   .feature-text p { max-width: none; }
 
-  .marketplaces { flex-direction: column; gap: 10px; margin-bottom: 26px; }
+  .footer-panel { grid-template-columns: 1fr; gap: 32px; padding: 36px 28px 28px; }
+  .footer-payment { border-top: 1px solid rgba(255, 255, 255, .25); padding-top: 26px; }
 }
 
 @media (max-width: 480px) {
