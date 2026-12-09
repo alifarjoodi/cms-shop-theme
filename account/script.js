@@ -14,7 +14,6 @@
   const avatarImage = document.querySelector('#profile-avatar');
   const avatarFile = document.querySelector('#avatar-file');
   const toastElement = document.querySelector('#toast');
-  const dialog = document.querySelector('#plan-dialog');
   let toastTimer;
   let avatarObjectUrl = '';
 
@@ -37,100 +36,95 @@
   }
 
   function showToast(message) {
+    if (!toastElement) return;
     toastElement.textContent = message;
     toastElement.hidden = false;
     window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => { toastElement.hidden = true; }, 3400);
+    toastTimer = window.setTimeout(() => { toastElement.hidden = true; }, 3200);
   }
 
   function setProfile(profile) {
+    if (!form) return;
     for (const key of Object.keys(defaults)) {
       const input = form.elements.namedItem(key);
+      if (!input) continue;
       input.value = typeof profile?.[key] === 'string' ? profile[key] : defaults[key];
     }
-    document.querySelector('#profile-name-display').textContent = form.elements.fullName.value;
-    document.querySelector('#profile-email-display').textContent = form.elements.email.value;
-    avatarImage.alt = `تصویر پروفایل ${form.elements.fullName.value}`;
+    const nameDisplay = document.querySelector('#profile-name-display');
+    const emailDisplay = document.querySelector('#profile-email-display');
+    if (nameDisplay) nameDisplay.textContent = form.elements.fullName.value;
+    if (emailDisplay) emailDisplay.textContent = form.elements.email.value;
+    if (avatarImage) avatarImage.alt = `تصویر پروفایل ${form.elements.fullName.value}`;
   }
 
-  setProfile(readStorage(profileStorageKey, defaults));
+  if (form) {
+    setProfile(readStorage(profileStorageKey, defaults));
 
-  const preferences = readStorage(preferenceStorageKey, {}) || {};
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) {
+        form.querySelector(':invalid')?.focus();
+        return;
+      }
+
+      const profile = Object.fromEntries(new FormData(form));
+      setProfile(profile);
+      const saved = writeStorage(profileStorageKey, profile);
+      showToast(saved
+        ? 'تغییرات در همین مرورگر ذخیره شد.'
+        : 'ذخیره‌سازی مرورگر در دسترس نیست؛ تغییرات فعلاً فقط روی صفحه اعمال شد.');
+    });
+  }
+
   const twoFactor = document.querySelector('#two-factor');
   const notifications = document.querySelector('#notifications');
-  if (typeof preferences.twoFactor === 'boolean') twoFactor.checked = preferences.twoFactor;
-  if (typeof preferences.notifications === 'boolean') notifications.checked = preferences.notifications;
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    if (!form.reportValidity()) {
-      form.querySelector(':invalid')?.focus();
-      return;
-    }
-
-    const profile = Object.fromEntries(new FormData(form));
-    setProfile(profile);
-    const saved = writeStorage(profileStorageKey, profile);
-    showToast(saved
-      ? 'تغییرات در همین مرورگر ذخیره شد.'
-      : 'ذخیره‌سازی مرورگر در دسترس نیست؛ تغییرات فعلاً فقط روی صفحه اعمال شد.');
-  });
+  const preferences = readStorage(preferenceStorageKey, {}) || {};
+  if (twoFactor && typeof preferences.twoFactor === 'boolean') twoFactor.checked = preferences.twoFactor;
+  if (notifications && typeof preferences.notifications === 'boolean') notifications.checked = preferences.notifications;
 
   for (const toggle of [twoFactor, notifications]) {
+    if (!toggle) continue;
     toggle.addEventListener('change', () => {
       const saved = writeStorage(preferenceStorageKey, {
-        twoFactor: twoFactor.checked,
-        notifications: notifications.checked,
+        twoFactor: twoFactor ? twoFactor.checked : true,
+        notifications: notifications ? notifications.checked : false,
       });
       if (!saved) showToast('ذخیره تنظیمات در مرورگر در دسترس نیست.');
     });
   }
 
-  document.querySelector('#edit-avatar').addEventListener('click', () => avatarFile.click());
-  avatarFile.addEventListener('change', () => {
-    const file = avatarFile.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      showToast('لطفاً یک فایل تصویری انتخاب کنید.');
-      avatarFile.value = '';
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      showToast('حجم تصویر باید کمتر از ۵ مگابایت باشد.');
-      avatarFile.value = '';
-      return;
-    }
+  const editAvatarBtn = document.querySelector('#edit-avatar');
+  if (editAvatarBtn && avatarFile && avatarImage) {
+    editAvatarBtn.addEventListener('click', () => avatarFile.click());
+    avatarFile.addEventListener('change', () => {
+      const file = avatarFile.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('لطفاً یک فایل تصویری انتخاب کنید.');
+        avatarFile.value = '';
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        showToast('حجم تصویر باید کمتر از ۵ مگابایت باشد.');
+        avatarFile.value = '';
+        return;
+      }
 
-    const nextUrl = URL.createObjectURL(file);
-    const previousUrl = avatarObjectUrl;
-    avatarImage.addEventListener('load', () => {
-      if (previousUrl) URL.revokeObjectURL(previousUrl);
-      avatarObjectUrl = nextUrl;
-      showToast('تصویر پروفایل برای این نشست به‌روزرسانی شد.');
-    }, { once: true });
-    avatarImage.addEventListener('error', () => {
-      URL.revokeObjectURL(nextUrl);
-      showToast('بارگذاری تصویر انجام نشد. لطفاً فایل دیگری را امتحان کنید.');
-    }, { once: true });
-    avatarImage.src = nextUrl;
-    avatarFile.value = '';
-  });
-
-  document.querySelector('#upgrade-plan').addEventListener('click', () => {
-    if (typeof dialog.showModal === 'function') dialog.showModal();
-    else dialog.setAttribute('open', '');
-  });
-  document.querySelectorAll('[data-close-dialog]').forEach((button) => {
-    button.addEventListener('click', () => {
-      if (typeof dialog.close === 'function') dialog.close();
-      else dialog.removeAttribute('open');
+      const nextUrl = URL.createObjectURL(file);
+      const previousUrl = avatarObjectUrl;
+      avatarImage.addEventListener('load', () => {
+        if (previousUrl) URL.revokeObjectURL(previousUrl);
+        avatarObjectUrl = nextUrl;
+        showToast('تصویر پروفایل برای این نشست به‌روزرسانی شد.');
+      }, { once: true });
+      avatarImage.addEventListener('error', () => {
+        URL.revokeObjectURL(nextUrl);
+        showToast('بارگذاری تصویر انجام نشد. لطفاً فایل دیگری را امتحان کنید.');
+      }, { once: true });
+      avatarImage.src = nextUrl;
+      avatarFile.value = '';
     });
-  });
-  dialog.addEventListener('click', (event) => {
-    if (event.target !== dialog) return;
-    if (typeof dialog.close === 'function') dialog.close();
-    else dialog.removeAttribute('open');
-  });
+  }
 
   const navLinks = [...document.querySelectorAll('[data-nav-link]')];
   navLinks.forEach((link) => {
@@ -143,4 +137,40 @@
       link.setAttribute('aria-current', 'page');
     });
   });
+
+  function initMotion() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || !window.gsap) return;
+
+    const { gsap } = window;
+    const targets = document.querySelectorAll('[data-anim="fade-up"]');
+    if (!targets.length) return;
+
+    gsap.set(targets, { autoAlpha: 0, y: 14 });
+
+    const sidebar = document.querySelector('.account-sidebar');
+    const navItems = document.querySelectorAll('.nav-link');
+    const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+
+    if (sidebar) {
+      tl.from(sidebar, { autoAlpha: 0, duration: 0.45 }, 0);
+    }
+    if (navItems.length) {
+      tl.from(navItems, { autoAlpha: 0, y: 6, duration: 0.3, stagger: 0.035 }, 0.08);
+    }
+
+    tl.to(targets, {
+      autoAlpha: 1,
+      y: 0,
+      duration: 0.5,
+      stagger: 0.07,
+      clearProps: 'transform',
+    }, 0.12);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMotion);
+  } else {
+    initMotion();
+  }
 })();
