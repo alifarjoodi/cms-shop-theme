@@ -80,7 +80,7 @@ test('homepage account icon opens the account settings page', () => {
 });
 
 test('page links and step URLs do not rely on directory indexes', () => {
-  const files = ['index.html', 'account/index.html', 'shop/index.html', 'shop/product.html', 'checkout/index.html', 'payment/index.html', 'confirmation/index.html'];
+  const files = ['index.html', 'account/index.html', 'categories/index.html', 'shop/index.html', 'shop/product.html', 'checkout/index.html', 'payment/index.html', 'confirmation/index.html'];
   for (const file of files) {
     const html = source(file).replace(/<!--[\s\S]*?-->/g, '');
     const links = html.matchAll(/(?:href|data-(?:cart|step)-url)="([^"]+)"/g);
@@ -91,4 +91,23 @@ test('page links and step URLs do not rely on directory indexes', () => {
       assert.ok(fs.existsSync(path.join(root, url.pathname.replace(/^\/store\//, ''))), `${file}: ${href} does not exist`);
     }
   }
+});
+
+test('header category links open the categories list page', () => {
+  for (const file of ['index.html', 'shop/index.html', 'shop/product.html']) {
+    const html = source(file);
+    const href = file === 'index.html' ? 'categories/index.html' : '../categories/index.html';
+    assert.ok(html.includes(`href="${href}"`), `${file}: missing link to ${href}`);
+  }
+  const list = source('categories/index.html');
+  assert.ok(fs.existsSync(path.join(root, 'categories/index.html')));
+  const rows = [...list.matchAll(/class="category-row" href="([^"]+)"/g)].map(([, href]) => href);
+  assert.equal(rows.length, 6);
+  for (const href of rows) {
+    const url = new URL(href, 'https://example.test/store/categories/index.html');
+    const file = url.pathname.replace(/^\/store\//, '');
+    assert.ok(fs.existsSync(path.join(root, file)), `${href} does not exist`);
+    assert.equal(url.pathname, '/store/shop/index.html', `${href} should open the filtered archive`);
+  }
+  assert.equal(new Set(rows).size, rows.length, 'category rows must not repeat');
 });
