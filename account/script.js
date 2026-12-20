@@ -166,38 +166,7 @@
     if (activeLink) centerNavLink(activeLink, false);
   }, { passive: true });
 
-  function initMotion() {
-    const reduceMotion = reduceMotionQuery.matches;
-    if (reduceMotion || !window.gsap) return;
-
-    const { gsap } = window;
-    const targets = document.querySelectorAll('[data-anim="fade-up"]');
-    if (!targets.length) return;
-
-    gsap.set(targets, { autoAlpha: 0, y: 14 });
-
-    const sidebar = document.querySelector('.account-sidebar');
-    const navItems = document.querySelectorAll('.nav-link');
-    const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
-
-    if (sidebar) {
-      tl.from(sidebar, { autoAlpha: 0, duration: 0.45 }, 0);
-    }
-    if (navItems.length) {
-      tl.from(navItems, { autoAlpha: 0, y: 6, duration: 0.3, stagger: 0.035 }, 0.08);
-    }
-
-    tl.to(targets, {
-      autoAlpha: 1,
-      y: 0,
-      duration: 0.5,
-      stagger: 0.07,
-      clearProps: 'transform',
-    }, 0.12);
-  }
-
   function init() {
-    initMotion();
     window.requestAnimationFrame(initActiveNavLink);
   }
 

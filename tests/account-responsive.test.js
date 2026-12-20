@@ -119,3 +119,20 @@ test('اسکریپت حساب کاربری آیتم فعال نوار موبای
   assert.match(js, /centerNavLink\(link\)/, 'کلیک روی لینک باید نوار را هم‌تراز کند');
   assert.match(js, /matchMedia\('\(prefers-reduced-motion: reduce\)'\)/);
 });
+
+test('محتوای حساب برای نمایش به اجرای انیمیشن وابسته نیست', () => {
+  const js = source('account/script.js');
+  const html = source('account/index.html');
+  assert.doesNotMatch(js, /gsap\.set\(targets/);
+  assert.doesNotMatch(html, /vendor\/gsap\.min\.js/);
+});
+
+test('ناوبری موبایل فضای محدودی می‌گیرد و خروج در همان ردیف می‌ماند', () => {
+  const mobile = block(withoutComments(source('account/styles.css')), mobileQuery);
+  const nav = block(mobile, '(?:^|\\n)\\s*\\.account-nav\\s*\\{');
+  const bottom = block(mobile, '(?:^|\\n)\\s*\\.sidebar-bottom\\s*\\{');
+  assert.equal(lastValue(nav, 'min-width'), '0');
+  assert.equal(lastValue(nav, 'overflow-x'), 'auto');
+  assert.equal(lastValue(bottom, 'flex'), '0 0 auto');
+  assert.equal(lastValue(block(mobile, '(?:^|\\n)\\s*\\.nav-link\\s*\\{'), 'font-size'), '11px');
+});
