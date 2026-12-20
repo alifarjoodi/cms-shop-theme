@@ -798,11 +798,11 @@ svg {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 8px;
+    gap: 4px;
     width: 100%;
     height: auto;
     min-height: 0;
-    padding: 6px 10px;
+    padding: 6px 6px;
     border: 0;
     border-bottom: 1px solid hsl(var(--border));
     background: hsl(228 45% 8% / 0.97);
@@ -818,7 +818,7 @@ svg {
   .account-nav {
     flex: 1 1 auto;
     display: flex;
-    gap: 4px;
+    gap: 2px;
     min-width: 0;
     margin: 0;
     padding: 0;
@@ -836,9 +836,9 @@ svg {
   .nav-link {
     flex: 0 0 auto;
     min-height: 38px;
-    gap: 6px;
-    padding: 0 11px;
-    font-size: 12px;
+    gap: 4px;
+    padding: 0 7px;
+    font-size: 11px;
   }
 
   .nav-link svg {
@@ -852,16 +852,16 @@ svg {
     align-items: center;
     margin: 0;
     padding: 0;
-    padding-inline-start: 8px;
+    padding-inline-start: 4px;
     border: 0;
     border-inline-start: 1px solid hsl(var(--border));
   }
 
   .logout-link {
     min-height: 38px;
-    gap: 6px;
-    padding: 0 10px;
-    font-size: 12px;
+    gap: 4px;
+    padding: 0 6px;
+    font-size: 11px;
     white-space: nowrap;
   }
 
