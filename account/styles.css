@@ -36,6 +36,9 @@
 
   --sidebar-width: 248px;
 
+  /* ارتفاع نوار چسبان حساب کاربری در موبایل؛ در مدیاکوئری زیر ۷۲۰px مقدار می‌گیرد */
+  --account-bar-height: 0px;
+
   font-family: Vazirmatn, Tahoma, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -48,8 +51,11 @@
 }
 
 html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 24px;
+  /* هدر چسبان + نوار حساب چسبان در موبایل: لنگرها نباید زیر آن‌ها پنهان شوند */
+  scroll-padding-top: calc(var(--gh-height, 0px) + var(--account-bar-height) + 16px);
 }
 
 body {
@@ -360,6 +366,7 @@ svg {
   font-weight: 600;
   line-height: 1.35;
   color: hsl(var(--foreground));
+  overflow-wrap: anywhere;
 }
 
 .profile-email {
@@ -371,6 +378,8 @@ svg {
   direction: ltr;
   unicode-bidi: plaintext;
   width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .profile-actions {
@@ -683,7 +692,6 @@ svg {
 
 .lower-panel {
   min-height: 0;
-  scroll-margin-top: 24px;
 }
 
 .empty-state {
@@ -766,23 +774,40 @@ svg {
   }
 }
 
+/*
+  موبایل و تبلت کوچک:
+  سایدبار از حالت «ثابتِ تمام‌قد» به «نوار افقی چسبان زیر هدر» تغییر می‌کند.
+  ارتفاع نوار = ۶ + ۳۸ + ۶ + ۱ = ۵۱px و همان مقدار در --account-bar-height
+  نگه داشته می‌شود تا آفست اسکرول لنگرها (scroll-padding-top روی html) درست بماند.
+*/
 @media (max-width: 720px) {
-  :root { --sidebar-width: 0px; }
+  :root {
+    --sidebar-width: 0px;
+    --account-bar-height: 51px;
+  }
 
-  .account-sidebar {
+  .account-sidebar,
+  body[data-global-header] .account-sidebar {
     position: sticky;
-    top: 0;
+    /* هدر صفحه چسبان است؛ نوار باید دقیقاً زیر آن بچسبد، نه پشتش */
+    top: var(--gh-height, 0px);
     right: auto;
     bottom: auto;
     left: auto;
     z-index: 30;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
     width: 100%;
+    height: auto;
     min-height: 0;
-    padding: 0;
+    padding: 6px 10px;
     border: 0;
     border-bottom: 1px solid hsl(var(--border));
     background: hsl(228 45% 8% / 0.97);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
   }
 
@@ -791,22 +816,28 @@ svg {
   }
 
   .account-nav {
+    flex: 1 1 auto;
     display: flex;
     gap: 4px;
+    min-width: 0;
     margin: 0;
-    padding: 8px 10px 6px;
+    padding: 0;
     overflow-x: auto;
+    overflow-y: hidden;
     overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    scrollbar-color: hsl(228 20% 30%) transparent;
+    scrollbar-width: none;
+  }
+
+  .account-nav::-webkit-scrollbar {
+    display: none;
   }
 
   .nav-link {
     flex: 0 0 auto;
-    min-height: 34px;
+    min-height: 38px;
     gap: 6px;
-    padding: 0 10px;
+    padding: 0 11px;
     font-size: 12px;
   }
 
@@ -816,35 +847,31 @@ svg {
   }
 
   .sidebar-bottom {
-    margin: 0;
-    padding: 0 10px 8px;
-    border: 0;
+    flex: 0 0 auto;
     display: flex;
-    justify-content: flex-end;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    padding-inline-start: 8px;
+    border: 0;
+    border-inline-start: 1px solid hsl(var(--border));
   }
 
   .logout-link {
-    min-height: 28px;
+    min-height: 38px;
     gap: 6px;
-    padding: 0 8px;
-    font-size: 11px;
+    padding: 0 10px;
+    font-size: 12px;
+    white-space: nowrap;
   }
 
   .logout-link svg {
-    width: 15px;
-    height: 15px;
+    width: 16px;
+    height: 16px;
   }
 
   .account-main {
     margin-right: 0;
-  }
-
-  #overview,
-  #personal-info,
-  #security,
-  #transactions,
-  #support {
-    scroll-margin-top: 96px;
   }
 
   .page-content {
@@ -882,7 +909,7 @@ svg {
   }
 
   .btn-outline-sm {
-    min-height: 34px;
+    min-height: 36px;
     padding: 0 10px;
     font-size: 12px;
   }
@@ -911,9 +938,18 @@ svg {
     font-size: 12px;
   }
 
+  /*
+    اندازهٔ ۱۶px اجباری است: سافاری iOS برای فیلدهای زیر ۱۶px صفحه را
+    هنگام فوکوس خودکار زوم می‌کند و فرم اصلی صفحه را خراب می‌کند.
+  */
   .field-control input {
-    height: 40px;
-    font-size: 13px;
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .btn-primary {
+    min-height: 44px;
+    font-size: 14px;
   }
 
   .switch-row {

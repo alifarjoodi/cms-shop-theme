@@ -413,13 +413,24 @@
 .gh-search-empty { padding: 16px 10px; text-align: center; font-size: 12.5px; color: var(--gh-muted); }
 
 /* ---------- هماهنگی با عناصر ثابت صفحه‌های دیگر ---------- */
-/* سایدبار ثابت صفحهٔ حساب کاربری و دکمهٔ ثابت «برگشت به سبد خرید» */
-body[data-global-header] .account-sidebar {
-  top: var(--gh-height);
-  height: calc(100vh - var(--gh-height));
-  min-height: 0;
+/*
+  سایدبار صفحهٔ حساب کاربری فقط در دسکتاپ «ثابت» و تمام‌قد است.
+  این قاعده باید داخل مدیاکوئری بماند؛ در موبایل (زیر ۷۲۰px) سایدبار به
+  نوار افقی چسبان تبدیل می‌شود و اگر ارتفاع ۱۰۰vh بگیرد تمام صفحه را می‌پوشاند.
+*/
+@media (min-width: 721px) {
+  body[data-global-header] .account-sidebar {
+    top: var(--gh-height);
+    height: calc(100vh - var(--gh-height));
+    height: calc(100dvh - var(--gh-height));
+    min-height: 0;
+    /* نمایشگرهای کم‌ارتفاع (مثلاً موبایل در حالت افقی): سایدبار باید اسکرول شود */
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
 }
 
+/* دکمهٔ ثابت «برگشت به سبد خرید» */
 body[data-global-header] .checkout__topbar .back-cart {
   top: calc(var(--gh-height) + 1rem);
 }

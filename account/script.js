@@ -127,6 +127,23 @@
   }
 
   const navLinks = [...document.querySelectorAll('[data-nav-link]')];
+  const accountNav = document.querySelector('.account-nav');
+  const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // در موبایل نوار ناوبری افقی اسکرول می‌شود؛ آیتم فعال باید وسط نوار دیده شود.
+  function centerNavLink(link, smooth = true) {
+    if (!accountNav || !link) return;
+    if (accountNav.scrollWidth <= accountNav.clientWidth + 1) return;
+    const linkRect = link.getBoundingClientRect();
+    const navRect = accountNav.getBoundingClientRect();
+    const delta = (linkRect.left + linkRect.width / 2) - (navRect.left + navRect.width / 2);
+    if (Math.abs(delta) < 2) return;
+    accountNav.scrollBy({
+      left: delta,
+      behavior: smooth && !reduceMotionQuery.matches ? 'smooth' : 'auto',
+    });
+  }
+
   navLinks.forEach((link) => {
     link.addEventListener('click', () => {
       navLinks.forEach((item) => {
@@ -135,11 +152,22 @@
       });
       link.classList.add('is-active');
       link.setAttribute('aria-current', 'page');
+      centerNavLink(link);
     });
   });
 
+  function initActiveNavLink() {
+    const activeLink = navLinks.find((link) => link.classList.contains('is-active'));
+    if (activeLink) centerNavLink(activeLink, false);
+  }
+
+  window.addEventListener('resize', () => {
+    const activeLink = navLinks.find((link) => link.classList.contains('is-active'));
+    if (activeLink) centerNavLink(activeLink, false);
+  }, { passive: true });
+
   function initMotion() {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduceMotion = reduceMotionQuery.matches;
     if (reduceMotion || !window.gsap) return;
 
     const { gsap } = window;
@@ -168,9 +196,14 @@
     }, 0.12);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initMotion);
-  } else {
+  function init() {
     initMotion();
+    window.requestAnimationFrame(initActiveNavLink);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
   }
 })();
