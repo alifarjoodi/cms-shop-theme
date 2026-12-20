@@ -1,0 +1,244 @@
+/* ============================================================
+   SAKAW. — رفتار هدر یکپارچهٔ تمام صفحه‌ها
+   • منوی موبایل و منوی کشویی «سفارشی»
+   • باز/بسته شدن سرچ بار دقیقاً زیر آیکون جستجو
+   • نتایج زنده از کاتالوگ مشترک محصولات + رفتن به آرشیو با ?q=
+   • علاقه‌مندی‌ها، سبد خرید و نشان تعداد اقلام سبد
+   ============================================================ */
+(() => {
+  'use strict';
+
+  function init() {
+    const header = document.querySelector('.gh-header');
+    if (!header) return;
+
+    const base = header.dataset.base || '';
+    const number = new Intl.NumberFormat('fa-IR');
+    const normalize = (value) => String(value).toLowerCase()
+      .replaceAll('ي', 'ی')
+      .replaceAll('ك', 'ک')
+      .replace(/[\s\u200c-]/g, '');
+
+    // صفحهٔ آرشیو محصولات، فرم فیلتر مخصوص خودش را دارد؛ در آن صفحه
+    // جستجو به جای بارگذاری مجدد، همان صفحه را فیلتر میکند.
+    const isArchive = Boolean(document.getElementById('search-form') && document.getElementById('products'));
+
+    /* ---------- مشخص کردن صفحهٔ فعلی در منو ---------- */
+    const path = location.pathname;
+    let current = 'home';
+    if (/\/shop\//.test(path)) current = 'shop';
+    else if (/\/categories\//.test(path)) current = 'categories';
+    else if (/\/(account|checkout|payment|confirmation)\//.test(path)) current = '';
+
+    header.querySelectorAll('.gh-nav-link[data-nav]').forEach((link) => {
+      if (link.dataset.nav !== current) return;
+      link.classList.add('is-active');
+      link.setAttribute('aria-current', 'page');
+    });
+    if (/\/account\//.test(path)) {
+      header.querySelector('.account-link')?.setAttribute('aria-current', 'page');
+    }
+
+    /* ---------- منوی موبایل و منوی کشویی ---------- */
+    const nav = header.querySelector('#nav');
+    const burger = header.querySelector('#burger');
+    const dropItems = [...header.querySelectorAll('.gh-nav-item')];
+
+    const setNav = (open) => {
+      nav.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', String(open));
+    };
+
+    const closeDrops = (except) => {
+      dropItems.forEach((item) => {
+        if (item === except) return;
+        item.classList.remove('open');
+        item.querySelector('.gh-drop-btn')?.setAttribute('aria-expanded', 'false');
+      });
+    };
+
+    burger.addEventListener('click', () => setNav(!nav.classList.contains('open')));
+
+    dropItems.forEach((item) => {
+      const button = item.querySelector('.gh-drop-btn');
+      button?.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const open = item.classList.toggle('open');
+        button.setAttribute('aria-expanded', String(open));
+        closeDrops(open ? item : null);
+      });
+    });
+
+    nav.addEventListener('click', (event) => {
+      if (!event.target.closest('a')) return;
+      setNav(false);
+      closeDrops(null);
+    });
+
+    /* ---------- سرچ بار زیر آیکون جستجو ---------- */
+    const wrap = header.querySelector('.gh-search-wrap');
+    const toggle = header.querySelector('.gh-search-btn');
+    const panel = header.querySelector('.gh-search');
+    const form = header.querySelector('.gh-search-form');
+    const input = header.querySelector('.gh-search-input');
+    const results = header.querySelector('.gh-search-results');
+    const closeButton = header.querySelector('.gh-search-close');
+    const popular = ['تیشرت', 'هودی', 'مشکی', 'کودکان'];
+
+    const make = (tag, className, text) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text != null) node.textContent = text;
+      return node;
+    };
+
+    const productUrl = (id) => `${base}shop/product.html?id=${encodeURIComponent(id)}`;
+    const archiveUrl = (value) => `${base}shop/index.html?q=${encodeURIComponent(value)}`;
+
+    function renderResults() {
+      results.replaceChildren();
+      const raw = input.value.trim();
+
+      if (!raw) {
+        results.appendChild(make('p', 'gh-search-hint', 'جستجوی سریع:'));
+        const chips = make('div', 'gh-chips');
+        popular.forEach((term) => {
+          const chip = make('button', 'gh-chip', term);
+          chip.type = 'button';
+          chip.addEventListener('click', () => {
+            input.value = term;
+            renderResults();
+            input.focus();
+          });
+          chips.appendChild(chip);
+        });
+        results.appendChild(chips);
+        return;
+      }
+
+      const terms = raw.split(/\s+/).map(normalize).filter(Boolean);
+      const items = Array.isArray(window.SAKAW_PRODUCTS) ? window.SAKAW_PRODUCTS : [];
+      const labels = window.SAKAW_LABELS || {};
+      const matches = items.filter((item) => {
+        const keywords = normalize([
+          item.title, labels[item.type], labels[item.audience], labels[item.color], 'sakaw', 'ساکاو',
+        ].filter(Boolean).join(' '));
+        return terms.every((term) => keywords.includes(term));
+      });
+
+      if (!matches.length) {
+        results.appendChild(make('p', 'gh-search-empty', 'محصولی پیدا نشد. عبارت دیگری امتحان کنید.'));
+      } else {
+        matches.slice(0, 5).forEach((item) => {
+          const link = make('a', 'gh-result');
+          link.href = productUrl(item.id);
+          link.appendChild(make('span', 'gh-result-title', item.title));
+          link.appendChild(make('span', 'gh-result-meta', `${number.format(item.price)} تومان`));
+          results.appendChild(link);
+        });
+      }
+
+      const all = make('a', 'gh-search-all', `دیدن همهٔ نتایج برای «${raw}»`);
+      all.href = archiveUrl(raw);
+      results.appendChild(all);
+    }
+
+    const setSearch = (open) => {
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      wrap.classList.toggle('is-open', open);
+      if (!open) return;
+      closeDrops(null);
+      renderResults();
+      input.focus();
+    };
+
+    const applyLiveSearch = (value) => {
+      window.dispatchEvent(new CustomEvent('sakaw:global-search', { detail: { query: value } }));
+    };
+
+    toggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      setSearch(panel.hidden);
+    });
+
+    closeButton.addEventListener('click', () => {
+      setSearch(false);
+      toggle.focus();
+    });
+
+    input.addEventListener('input', renderResults);
+
+    results.addEventListener('click', (event) => {
+      if (!event.target.closest('.gh-search-all') || !isArchive) return;
+      event.preventDefault();
+      applyLiveSearch(input.value.trim());
+      setSearch(false);
+    });
+
+    form.addEventListener('submit', (event) => {
+      const value = input.value.trim();
+      if (!value) {
+        event.preventDefault();
+        input.focus();
+        return;
+      }
+      if (!isArchive) return; // ارسال معمولی: shop/index.html?q=…
+      event.preventDefault();
+      applyLiveSearch(value);
+      setSearch(false);
+    });
+
+    /* ---------- علاقه مندی ها ---------- */
+    header.querySelector('#favorites-only')?.addEventListener('click', () => {
+      if (isArchive) {
+        window.dispatchEvent(new CustomEvent('sakaw:nav-action', { detail: { action: 'favorites' } }));
+      } else {
+        location.assign(`${base}shop/index.html?favorites=1`);
+      }
+    });
+
+    /* ---------- نشان تعداد اقلام سبد خرید ---------- */
+    const badges = header.querySelectorAll('[data-cart-count]');
+    const syncCart = () => {
+      let qty = 0;
+      try {
+        const saved = JSON.parse(localStorage.getItem('sakaw-cart') || '[]');
+        if (Array.isArray(saved)) qty = saved.reduce((sum, line) => sum + (Number(line?.qty) || 0), 0);
+      } catch { /* حافظهٔ محلی اختیاری است */ }
+      badges.forEach((badge) => {
+        badge.textContent = number.format(qty);
+        badge.hidden = qty === 0;
+      });
+    };
+    syncCart();
+    window.addEventListener('sakaw:cart-change', syncCart);
+    window.addEventListener('storage', (event) => {
+      if (event.key === 'sakaw-cart') syncCart();
+    });
+
+    /* ---------- بستن پنلها با کلیک بیرون / Esc ---------- */
+    document.addEventListener('click', (event) => {
+      if (!panel.hidden && !event.target.closest('.gh-search-wrap')) setSearch(false);
+      if (!event.target.closest('.gh-nav-item')) closeDrops(null);
+      if (!event.target.closest('.gh-nav') && !event.target.closest('#burger')) setNav(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      const wasSearchOpen = !panel.hidden;
+      setSearch(false);
+      closeDrops(null);
+      setNav(false);
+      if (wasSearchOpen) toggle.focus();
+    });
+
+    /* ---------- سایهٔ هدر هنگام اسکرول ---------- */
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
