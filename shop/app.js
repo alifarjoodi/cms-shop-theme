@@ -94,7 +94,9 @@ function render() {
 
 function setFavoriteMode(enabled) {
   favoriteMode = enabled;
-  $('favorites-only')?.setAttribute('aria-pressed', String(enabled));
+  const favEl = $('favorites-only');
+  favEl?.classList.toggle('is-active', enabled);
+  favEl?.setAttribute('aria-current', String(enabled));
   emitUiSync();
 }
 // کلیک روی آیکون علاقهمندیها (هدر یکپارچه یا نوار موبایل) از طریق

@@ -75,8 +75,17 @@ test('checkout, payment and confirmation navigation use explicit files', () => {
 
 test('homepage account icon opens the account settings page', () => {
   const html = source('index.html');
-  assert.match(html, /class="icon-btn account-link" href="account\/index\.html" aria-label="حساب کاربری"/);
+  assert.match(html, /class="icon-btn account-link gh-drop-btn" type="button" aria-label="حساب کاربری"/);
+  assert.match(html, /<a href="account\/index\.html" data-drop="account">حساب کاربری<\/a>/);
   assert.ok(fs.existsSync(path.join(root, 'account/index.html')));
+});
+
+test('orders link in the account menu reaches the orders section of the account page', () => {
+  const html = source('index.html');
+  assert.match(html, /<a href="account\/index\.html#orders" data-drop="orders">سفارش ها<\/a>/);
+  const account = source('account/index.html');
+  assert.match(account, /<section class="panel card orders-panel" id="orders"/);
+  assert.match(account, /class="nav-link" href="#orders" data-nav-link/);
 });
 
 test('page links and step URLs do not rely on directory indexes', () => {

@@ -49,18 +49,34 @@ test('هدرهای قدیمی و متفاوت حذف شدهاند', () => {
   }
 });
 
-test('آیکون حساب کاربری در همهٔ صفحهها کنار باقی آیکونها قرار دارد', () => {
+test('account dropdown sits next to the other action icons on every page', () => {
   for (const page of pages) {
     const header = headerOf(page);
     const actions = header.indexOf('class="gh-actions"');
     const search = header.indexOf('class="icon-btn gh-search-btn"');
-    const favorites = header.indexOf('id="favorites-only"');
     const cart = header.indexOf('class="icon-btn header-cart"');
-    const account = header.indexOf('class="icon-btn account-link"');
-    assert.ok(actions > -1 && search > actions && favorites > search && cart > favorites && account > cart,
-      `${page}: ترتیب آیکونها درست نیست`);
-    assert.match(header, /class="icon-btn account-link" href="account\/index\.html" aria-label="حساب کاربری"/);
+    const account = header.indexOf('class="icon-btn account-link gh-drop-btn"');
+    const burger = header.indexOf('id="burger"');
+    assert.ok(actions > -1 && search > actions && cart > search && account > cart && burger > account,
+      `${page}: action icon order is broken`);
+    assert.match(header, /<button class="icon-btn account-link gh-drop-btn" type="button" aria-label="حساب کاربری" title="حساب کاربری" aria-expanded="false" aria-controls="gh-drop-account">/);
+    assert.doesNotMatch(header, /gh-favorites-btn/, `${page}: favorites icon must leave the action bar`);
   }
+});
+
+test('account menu opens downward with favorites, account and orders links', () => {
+  for (const page of pages) {
+    const header = headerOf(page);
+    const dropStart = header.indexOf('<div class="gh-drop" id="gh-drop-account">');
+    assert.ok(dropStart > header.indexOf('aria-controls="gh-drop-account"'), `${page}: account menu must follow its button`);
+    const drop = header.slice(dropStart, header.indexOf('</div>', dropStart));
+    assert.match(drop, /<a id="favorites-only" href="shop\/index\.html\?favorites=1">علاقه مندی ها<\/a>/);
+    assert.match(drop, /<a href="account\/index\.html" data-drop="account">حساب کاربری<\/a>/);
+    assert.match(drop, /<a href="account\/index\.html#orders" data-drop="orders">سفارش ها<\/a>/);
+  }
+  const css = source('header.css');
+  assert.match(css, /\.gh-nav-item\.open > \.gh-drop \{ display: flex; \}/);
+  assert.match(css, /\.gh-drop \{[^}]*top: calc\(100% \+ 12px\)/, 'dropdown panel must open below the button');
 });
 
 test('زیر آیکون جستجو، یک سرچ بار قابل جستجو باز میشود', () => {

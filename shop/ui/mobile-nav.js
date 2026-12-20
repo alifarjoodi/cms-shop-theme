@@ -73,6 +73,6 @@
 
     // همگام‌سازی اولیه در صورتی که app.js قبل از این اسکریپت اجرا شده باشد
     const favEl = document.getElementById('favorites-only');
-    syncState(favEl?.getAttribute('aria-pressed') === 'true');
+    syncState(favEl?.classList.contains('is-active'));
   }
 })();

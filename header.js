@@ -1,9 +1,9 @@
 /* ============================================================
    SAKAW. — رفتار هدر یکپارچهٔ تمام صفحه‌ها
-   • منوی موبایل و منوی کشویی «سفارشی»
+   • منوی موبایل و منوهای کشویی «سفارشی» و «حساب کاربری»
    • باز/بسته شدن سرچ بار دقیقاً زیر آیکون جستجو
    • نتایج زنده از کاتالوگ مشترک محصولات + رفتن به آرشیو با ?q=
-   • علاقه‌مندی‌ها، سبد خرید و نشان تعداد اقلام سبد
+   • منوی حساب کاربری (علاقه مندی ها / حساب کاربری / سفارش ها)، سبد خرید و نشان تعداد اقلام سبد
    ============================================================ */
 (() => {
   'use strict';
@@ -82,7 +82,8 @@
       link.setAttribute('aria-current', 'page');
     });
     if (/\/account\//.test(path)) {
-      header.querySelector('.account-link')?.setAttribute('aria-current', 'page');
+      header.querySelector('.account-link')?.classList.add('is-active');
+      header.querySelector('#gh-drop-account [data-drop="account"]')?.setAttribute('aria-current', 'page');
     }
 
     /* ---------- منوی موبایل و منوی کشویی ---------- */
@@ -103,12 +104,14 @@
       });
     };
 
-    burger.addEventListener('click', () => setNav(!nav.classList.contains('open')));
+    burger.addEventListener('click', () => {
+      setNav(!nav.classList.contains('open'));
+      closeDrops(null);
+    });
 
     dropItems.forEach((item) => {
       const button = item.querySelector('.gh-drop-btn');
-      button?.addEventListener('click', (event) => {
-        event.stopPropagation();
+      button?.addEventListener('click', () => {
         const open = item.classList.toggle('open');
         button.setAttribute('aria-expanded', String(open));
         closeDrops(open ? item : null);
@@ -235,13 +238,14 @@
       setSearch(false);
     });
 
-    /* ---------- علاقه مندی ها ---------- */
-    header.querySelector('#favorites-only')?.addEventListener('click', () => {
-      if (isArchive) {
-        window.dispatchEvent(new CustomEvent('sakaw:nav-action', { detail: { action: 'favorites' } }));
-      } else {
-        location.assign(`${base}shop/index.html?favorites=1`);
-      }
+    /* ---------- علاقه مندی ها (آیتم منوی حساب کاربری) ---------- */
+    // لینک به shop/index.html?favorites=1 اشاره دارد؛ در صفحهٔ آرشیو به‌جای
+    // بارگذاری مجدد، همان فیلتر علاقه‌مندی‌ها روی همان صفحه فعال می‌شود.
+    header.querySelector('#favorites-only')?.addEventListener('click', (event) => {
+      if (!isArchive) return;
+      event.preventDefault();
+      window.dispatchEvent(new CustomEvent('sakaw:nav-action', { detail: { action: 'favorites' } }));
+      closeDrops(null);
     });
 
     /* ---------- نشان تعداد اقلام سبد خرید ---------- */
