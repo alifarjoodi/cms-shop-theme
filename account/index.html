@@ -53,16 +53,20 @@
           </div>
         </div>
 
-        <button class="icon-btn gh-favorites-btn" id="favorites-only" type="button" aria-label="علاقه مندی ها" aria-pressed="false" title="علاقه مندی ها">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 5.1a5.3 5.3 0 0 0-7.5 0L12 6.4l-1.3-1.3a5.3 5.3 0 0 0-7.5 7.5L12 21l8.8-8.4a5.3 5.3 0 0 0 0-7.5z"/></svg>
-        </button>
         <a class="icon-btn header-cart" href="../shop/index.html?cart=1" aria-label="سبد خرید" title="سبد خرید">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l1 13H4L5 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
           <span class="cart-count" data-cart-count hidden></span>
         </a>
-        <a class="icon-btn account-link" href="../account/index.html" aria-label="حساب کاربری" title="حساب کاربری">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
-        </a>
+        <div class="gh-nav-item gh-account">
+          <button class="icon-btn account-link gh-drop-btn" type="button" aria-label="حساب کاربری" title="حساب کاربری" aria-expanded="false" aria-controls="gh-drop-account">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+          </button>
+          <div class="gh-drop" id="gh-drop-account">
+            <a id="favorites-only" href="../shop/index.html?favorites=1">علاقه مندی ها</a>
+            <a href="../account/index.html" data-drop="account">حساب کاربری</a>
+            <a href="../account/index.html#orders" data-drop="orders">سفارش ها</a>
+          </div>
+        </div>
         <button class="icon-btn burger" id="burger" type="button" aria-label="منو" aria-controls="nav" aria-expanded="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -82,6 +86,7 @@
     <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4M7 13h2m4-4h6m-6 4h6m-12 3h12"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
     <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 3v18l4-2 4 2 4-2 4 2V3l-4 2-4-2-4 2-4-2Z"/><path d="M8 9h8M8 13h8"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
   </svg>
 
@@ -107,6 +112,9 @@
         </a>
         <a class="nav-link" href="#security" data-nav-link>
           <svg aria-hidden="true"><use href="#i-shield"></use></svg><span>امنیت حساب</span>
+        </a>
+        <a class="nav-link" href="#orders" data-nav-link>
+          <svg aria-hidden="true"><use href="#i-bag"></use></svg><span>سفارش‌ها</span>
         </a>
         <a class="nav-link" href="#transactions" data-nav-link>
           <svg aria-hidden="true"><use href="#i-transactions"></use></svg><span>تراکنش‌ها</span>
@@ -221,6 +229,20 @@
             </section>
           </div>
         </div>
+
+        <section class="panel card orders-panel" id="orders" aria-labelledby="orders-title" data-anim="fade-up">
+          <div class="panel-heading">
+            <div class="panel-heading-copy">
+              <h2 id="orders-title">سفارش‌ها</h2>
+              <p class="panel-desc">پیگیری سفارش‌های شما</p>
+            </div>
+            <span class="panel-icon" aria-hidden="true"><svg><use href="#i-bag"></use></svg></span>
+          </div>
+          <div class="empty-state">
+            <p>هنوز سفارشی برای نمایش ثبت نشده است.</p>
+            <a class="text-link" href="../shop/index.html">مشاهده محصولات <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          </div>
+        </section>
 
         <div class="more-panels">
           <section class="panel card lower-panel" id="transactions" aria-labelledby="transactions-title" data-anim="fade-up">

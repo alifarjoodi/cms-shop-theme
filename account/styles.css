@@ -690,6 +690,10 @@ svg {
   margin-top: 16px;
 }
 
+.orders-panel {
+  margin-top: 16px;
+}
+
 .lower-panel {
   min-height: 0;
 }
@@ -960,6 +964,10 @@ svg {
   .more-panels {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
+    margin-top: 12px;
+  }
+
+  .orders-panel {
     margin-top: 12px;
   }
 

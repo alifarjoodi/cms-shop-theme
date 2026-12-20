@@ -191,7 +191,15 @@
   transition: color .2s ease, background-color .2s ease;
 }
 
-.gh-drop a:hover { color: #fff; background: rgba(109, 93, 246, .18); }
+.gh-drop a:hover,
+.gh-drop a.is-active,
+.gh-drop a[aria-current] { color: #fff; background: rgba(109, 93, 246, .18); }
+
+/* منوی حساب کاربری کنار لبهٔ صفحه است؛ رو به مرکز صفحه باز می‌شود تا بیرون نزند */
+.gh-header .gh-account > .gh-drop {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
 
 /* ---------- ردیف آیکون‌ها ---------- */
 .gh-actions {
@@ -232,7 +240,8 @@
 
 .gh-header .icon-btn[aria-expanded='true'],
 .gh-header .icon-btn[aria-pressed='true'],
-.gh-header .icon-btn[aria-current='page'] {
+.gh-header .icon-btn[aria-current='page'],
+.gh-header .icon-btn.is-active {
   color: #fff;
   border-color: rgba(109, 93, 246, .65);
   background: rgba(109, 93, 246, .2);
@@ -477,7 +486,7 @@ body[data-global-header] .checkout__topbar .back-cart {
 
   .gh-nav.open { display: flex; }
   .gh-nav-link { padding: 11px 12px; }
-  .gh-drop { position: static; box-shadow: none; margin-inline-start: 8px; }
+  .gh-nav .gh-drop { position: static; box-shadow: none; margin-inline-start: 8px; }
   .gh-header .burger { display: inline-grid; }
   .gh-logo-word { font-size: 18px; }
   .gh-header .icon-btn { width: 36px; height: 36px; border-radius: 10px; }
