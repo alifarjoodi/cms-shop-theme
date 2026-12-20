@@ -1,5 +1,5 @@
 /* ============================================================
-   SAKAW. — صفحهٔ ورود و ثبت نام
+   SAKAW. — صفحهٔ ثبت نام
    همان تم تاریک فروشگاه: زمینهٔ نیوُی، بنفش برند و نارنجی تأکید
    ============================================================ */
 
@@ -80,12 +80,13 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
 
 .auth-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 560px);
+  justify-content: center;
   gap: 20px;
   align-items: start;
 }
 
-/* ---------- کارت‌های ورود و ثبت نام ---------- */
+/* ---------- کارت ثبت نام ---------- */
 .auth-card {
   padding: 26px;
   background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, 0)) var(--card);
@@ -205,16 +206,6 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
 .auth-submit-orange:hover { box-shadow: 0 12px 28px rgba(255, 122, 24, .32); }
 .auth-submit:active { transform: translateY(0); }
 .auth-submit:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
-
-.auth-alt {
-  margin-top: 16px;
-  text-align: center;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.auth-alt a { color: #b9b1ff; font-weight: 600; }
-.auth-alt a:hover { text-decoration: underline; }
 
 /* ---------- یادداشت نمایشی بودن و فوتر ---------- */
 .auth-demo-note {

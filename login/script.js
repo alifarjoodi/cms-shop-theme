@@ -1,6 +1,5 @@
 /* ============================================================
-   SAKAW. — ورود و ثبت نام (نمایشی، فقط حافظهٔ محلی مرورگر)
-   • ورود: شماره موبایل + رمز عبور برای کسانی که قبلاً ثبت نام کرده‌اند
+   SAKAW. — ثبت نام با شماره تماس (نمایشی، فقط حافظهٔ محلی مرورگر)
    • ثبت نام: شماره تماس به‌عنوان شناسهٔ اصلی حساب
    • وضعیت نشست در کلید sakaw-auth ذخیره می‌شود تا هدر سایت
      (منوی آیکون حساب) فهرست کامل را پس از ورود نشان دهد
@@ -11,9 +10,7 @@
   const authKey = 'sakaw-auth';
   const usersKey = 'sakaw-users';
 
-  const loginForm = document.querySelector('#login-form');
   const registerForm = document.querySelector('#register-form');
-  const loginError = document.querySelector('#login-error');
   const registerError = document.querySelector('#register-error');
 
   function readJson(key, fallback) {
@@ -48,10 +45,6 @@
       .replace(/[\s\-().]+/g, '');
   }
 
-  function faDigits(value) {
-    return String(value).replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[digit]);
-  }
-
   function showError(element, message) {
     if (!element) return;
     element.textContent = message || '';
@@ -71,43 +64,6 @@
     // پس از ورود، هدر سایت فهرست کامل حساب را نشان می‌دهد
     location.href = '../account/index.html';
   }
-
-  /* ---------- ورود برای کسانی که قبلاً ثبت نام کرده‌اند ---------- */
-  loginForm?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    showError(loginError, '');
-
-    const phone = normalizePhone(loginForm.elements.phone.value);
-    const password = loginForm.elements.password.value;
-
-    if (!/^09\d{9}$/.test(phone)) {
-      showError(loginError, 'شماره موبایل معتبر وارد کنید؛ مثال: ۰۹۱۲۳۴۵۶۷۸۹');
-      loginForm.elements.phone.focus();
-      return;
-    }
-    if (!password) {
-      showError(loginError, 'رمز عبور خود را وارد کنید.');
-      loginForm.elements.password.focus();
-      return;
-    }
-
-    const users = readJson(usersKey, []);
-    const user = Array.isArray(users) ? users.find((item) => item && item.phone === phone) : null;
-
-    if (!user) {
-      showError(loginError, 'با این شماره ثبت نام نشده‌اید؛ از بخش «ثبت نام با شماره تماس» استفاده کنید.');
-      registerForm?.elements.phone.focus();
-      return;
-    }
-    if (user.password !== password) {
-      showError(loginError, 'رمز عبور درست نیست؛ دوباره تلاش کنید.');
-      loginForm.elements.password.focus();
-      loginForm.elements.password.select();
-      return;
-    }
-
-    signIn(user);
-  });
 
   /* ---------- ثبت نام با شماره تماس ---------- */
   registerForm?.addEventListener('submit', (event) => {
@@ -138,9 +94,15 @@
 
     const users = readJson(usersKey, []);
     const list = Array.isArray(users) ? users : [];
-    if (list.some((item) => item && item.phone === phone)) {
-      showError(registerError, 'این شماره قبلاً ثبت نام شده است؛ وارد حساب شوید.');
-      loginForm?.elements.phone.focus();
+    const existing = list.find((item) => item && item.phone === phone);
+    if (existing) {
+      // فرم ورود حذف شده؛ اگر شماره قبلاً ثبت شده و رمز درست باشد، همان‌جا وارد می‌شویم
+      if (existing.password === password) {
+        signIn(existing);
+        return;
+      }
+      showError(registerError, 'این شماره قبلاً ثبت نام شده است؛ رمز عبور درست را وارد کنید.');
+      registerForm.elements.password.focus();
       return;
     }
 
@@ -152,12 +114,5 @@
     }
 
     signIn(user);
-  });
-
-  // پیش‌پرکردن شماره در فرم ورود وقتی کاربر از پیام تکرار ثبت‌نام هدایت می‌شود
-  registerForm?.elements.phone.addEventListener('blur', () => {
-    const phone = normalizePhone(registerForm.elements.phone.value);
-    if (!loginForm || loginForm.elements.phone.value) return;
-    if (/^09\d{9}$/.test(phone)) loginForm.elements.phone.value = faDigits(phone);
   });
 })();
