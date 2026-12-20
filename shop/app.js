@@ -41,7 +41,7 @@ function showFilters(open) {
 showFilters(desktop.matches);
 desktop.addEventListener('change', ({ matches }) => showFilters(matches));
 toggle.addEventListener('click', () => showFilters(filters.hidden));
-$('search-shortcut').addEventListener('click', () => search.focus());
+// آیکون جستجوی هدر یکپارچه توسط header.js مدیریت میشود.
 
 function normalize(value) {
   return value.toLowerCase().replaceAll('ي', 'ی').replaceAll('ك', 'ک').replace(/[\s\u200c-]/g, '');
@@ -95,13 +95,11 @@ function render() {
 
 function setFavoriteMode(enabled) {
   favoriteMode = enabled;
-  $('favorites-only').setAttribute('aria-pressed', String(enabled));
+  $('favorites-only')?.setAttribute('aria-pressed', String(enabled));
   emitUiSync();
 }
-$('favorites-only').addEventListener('click', () => {
-  setFavoriteMode(!favoriteMode);
-  render();
-});
+// کلیک روی آیکون علاقهمندیها (هدر یکپارچه یا نوار موبایل) از طریق
+// رویداد sakaw:nav-action به این تابع میرسد.
 products.addEventListener('click', (event) => {
   const quickBuyBtn = event.target.closest('button[data-quick-buy]');
   if (quickBuyBtn) {
@@ -205,6 +203,14 @@ function setView(list) {
 $('list-view').addEventListener('click', () => setView(true));
 $('grid-view').addEventListener('click', () => setView(false));
 
+// جستجوی هدر یکپارچه: در همان صفحه فیلتر میشود، بدون بارگذاری مجدد
+window.addEventListener('sakaw:global-search', (event) => {
+  search.value = String(event.detail?.query || '');
+  query = searchTerms();
+  render();
+  $('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
 // هماهنگی با نوار ناوبری پایین موبایل
 window.addEventListener('sakaw:nav-action', (event) => {
   const action = event.detail?.action;
@@ -236,6 +242,10 @@ if (category) { category.checked = true; active.audience = [audience]; }
 if (typeBox) { typeBox.checked = true; active.type = [type]; }
 if (params.get('favorites') === '1') setFavoriteMode(true);
 if (params.get('filters') === 'open') showFilters(true);
+
+// عبارت جستجوی ارسالشده از سرچ بار هدر (?q=…)
+const headerQuery = params.get('q');
+if (headerQuery) search.value = headerQuery;
 
 query = searchTerms();
 syncPrice();
