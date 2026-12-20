@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0e20">
-  <meta name="description" content="ورود به حساب کاربری و ثبت نام با شماره تماس در فروشگاه ساکاو">
-  <title>ورود و ثبت نام | ساکاو</title>
+  <meta name="description" content="ثبت نام با شماره تماس در فروشگاه ساکاو">
+  <title>ثبت نام | ساکاو</title>
   <link rel="stylesheet" href="../header.css" />
   <link rel="stylesheet" href="styles.css" />
   <script src="../shop/products.js" defer></script>
@@ -76,39 +76,11 @@
   <main class="auth-page" id="main">
     <header class="auth-head">
       <p class="auth-eyebrow">حساب کاربری ساکاو</p>
-      <h1>ورود / ثبت نام</h1>
-      <p class="auth-sub">برای دسترسی به سفارش‌ها، علاقه‌مندی‌ها و تنظیمات حساب وارد شوید؛ اگر هنوز حساب ندارید، فقط با شماره موبایل ثبت نام کنید.</p>
+      <h1>ثبت نام</h1>
+      <p class="auth-sub">برای دسترسی به سفارش‌ها، علاقه‌مندی‌ها و تنظیمات حساب، فقط با شماره موبایل ثبت نام کنید.</p>
     </header>
 
     <div class="auth-grid">
-      <!-- ================= ورود (کسانی که قبلاً ثبت نام کرده‌اند) ================= -->
-      <section class="auth-card" id="login" aria-labelledby="login-title" data-anim>
-        <div class="auth-card-head">
-          <span class="auth-card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
-          </span>
-          <div class="auth-card-copy">
-            <h2 id="login-title">ورود به حساب</h2>
-            <p>برای کسانی که قبلاً ثبت نام کرده‌اند</p>
-          </div>
-        </div>
-
-        <form id="login-form" novalidate>
-          <div class="field">
-            <label for="login-phone">شماره موبایل</label>
-            <input id="login-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required>
-          </div>
-          <div class="field">
-            <label for="login-password">رمز عبور</label>
-            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="رمز عبور شما" required>
-          </div>
-          <p class="auth-error" id="login-error" role="alert" hidden></p>
-          <button class="auth-submit" type="submit">ورود به حساب کاربری</button>
-        </form>
-
-        <p class="auth-alt">حساب ندارید؟ <a href="#register">ثبت نام با شماره تماس</a></p>
-      </section>
-
       <!-- ================= ثبت نام با شماره تماس ================= -->
       <section class="auth-card auth-card-accent" id="register" aria-labelledby="register-title" data-anim>
         <div class="auth-card-head">
@@ -144,7 +116,6 @@
           <button class="auth-submit auth-submit-orange" type="submit">ثبت نام و ورود</button>
         </form>
 
-        <p class="auth-alt">قبلاً ثبت نام کرده‌اید؟ <a href="#login">ورود به حساب</a></p>
       </section>
     </div>
 

@@ -27,15 +27,15 @@ test('استایل آیتم‌های وضعیت ورود در header.css هست'
   assert.match(css, /\.gh-drop \.gh-logout-btn\s*\{/);
 });
 
-test('صفحهٔ ورود بخش ورود و بخش ثبت نام با شماره تماس دارد', () => {
+test('صفحهٔ ورود فقط بخش ثبت نام با شماره تماس دارد (کارت ورود حذف شده)', () => {
   const html = source('login/index.html');
   assert.ok(fs.existsSync(path.join(root, 'login/index.html')), 'login/index.html وجود ندارد');
-  // بخش ورود برای کسانی که قبلاً ثبت نام کرده‌اند
-  assert.match(html, /id="login"/);
-  assert.match(html, /<form id="login-form"/);
-  assert.match(html, /برای کسانی که قبلاً ثبت نام کرده‌اند/);
-  assert.match(html, /id="login-phone"[^>]*type="tel"/);
-  assert.match(html, /id="login-password"[^>]*type="password"/);
+  // کارت ورود (فرم شماره موبایل + رمز عبور) حذف شده است
+  assert.doesNotMatch(html, /id="login"/);
+  assert.doesNotMatch(html, /<form id="login-form"/);
+  assert.doesNotMatch(html, /id="login-phone"/);
+  assert.doesNotMatch(html, /id="login-password"/);
+  assert.doesNotMatch(html, /برای کسانی که قبلاً ثبت نام کرده‌اند/);
   // بخش ثبت نام با شماره تماس
   assert.match(html, /id="register"/);
   assert.match(html, /<form id="register-form"/);
