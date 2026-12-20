@@ -71,6 +71,27 @@
 
 .gh-header a { text-decoration: none; color: inherit; }
 .gh-header button { font: inherit; cursor: pointer; }
+
+/* مسیر راهنما زیر نشان برند، در سمت راست هدر */
+.gh-breadcrumbs {
+  width: min(calc(100% - 48px), 1216px);
+  min-height: 30px;
+  margin: -3px auto 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  direction: rtl;
+  color: var(--gh-muted);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.gh-breadcrumbs a { color: var(--gh-muted); text-decoration: none; }
+.gh-breadcrumbs a:hover { color: #fff; }
+.gh-breadcrumbs [aria-current='page'] { color: #e9e7ff; font-weight: 600; }
+.gh-breadcrumb-separator { color: var(--gh-orange); font-size: 16px; line-height: 1; }
+.gh-breadcrumbs > :last-child { overflow: hidden; text-overflow: ellipsis; }
 .gh-header [hidden] { display: none !important; }
 
 /* ---------- نشان تجاری ---------- */
@@ -438,6 +459,7 @@ body[data-global-header] .checkout__topbar .back-cart {
 /* ---------- واکنش گرا ---------- */
 @media (max-width: 900px) {
   .gh-inner { width: min(calc(100% - 32px), 1216px); gap: 12px; }
+  .gh-breadcrumbs { width: min(calc(100% - 32px), 1216px); }
 
   .gh-nav {
     display: none;

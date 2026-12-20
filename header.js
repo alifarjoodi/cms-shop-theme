@@ -14,6 +14,53 @@
 
     const base = header.dataset.base || '';
     const number = new Intl.NumberFormat('fa-IR');
+
+    // مسیر صفحه زیر نشان برند؛ دسته‌های انتخاب‌شده از پارامترهای آرشیو خوانده می‌شوند.
+    const pageTrail = document.createElement('nav');
+    pageTrail.className = 'gh-breadcrumbs';
+    pageTrail.setAttribute('aria-label', 'مسیر صفحه');
+    const trailItems = [{ label: 'خانه', href: `${base}index.html` }];
+    const path = location.pathname;
+    const params = new URLSearchParams(location.search);
+    const labels = window.SAKAW_LABELS || {};
+    const addTrail = (label, href) => trailItems.push({ label, href });
+    if (/\/shop\/product\.html$/.test(path)) {
+      addTrail('محصولات', `${base}shop/index.html`);
+      const product = (window.SAKAW_PRODUCTS || []).find((item) => item.id === params.get('id'));
+      if (product) addTrail(product.title);
+      else addTrail('جزئیات محصول');
+    } else if (/\/shop\//.test(path)) {
+      addTrail('محصولات', `${base}shop/index.html`);
+      const selected = [params.get('audience'), params.get('type')].filter(Boolean);
+      selected.forEach((key) => addTrail(labels[key] || key));
+      if (params.has('q')) addTrail(`جستجو: ${params.get('q')}`);
+      if (params.has('favorites')) addTrail('علاقه‌مندی‌ها');
+      if (selected.length === 0 && !params.has('q') && !params.has('favorites')) trailItems[trailItems.length - 1].current = true;
+    } else {
+      const pages = [
+        [/\/categories\//, 'دسته‌بندی‌ها'], [/\/account\//, 'حساب کاربری'],
+        [/\/checkout\//, 'تکمیل سفارش'], [/\/payment\//, 'پرداخت'],
+        [/\/confirmation\//, 'تأیید سفارش'],
+      ];
+      const page = pages.find(([pattern]) => pattern.test(path));
+      if (page) { addTrail(page[1]); trailItems[trailItems.length - 1].current = true; }
+      else trailItems[0].current = true;
+    }
+    trailItems.forEach((item, index) => {
+      if (index) {
+        const separator = document.createElement('span');
+        separator.className = 'gh-breadcrumb-separator';
+        separator.setAttribute('aria-hidden', 'true');
+        separator.textContent = '‹';
+        pageTrail.appendChild(separator);
+      }
+      const node = item.href && !item.current ? document.createElement('a') : document.createElement('span');
+      node.textContent = item.label;
+      if (item.href && !item.current) node.href = item.href;
+      if (item.current || index === trailItems.length - 1) node.setAttribute('aria-current', 'page');
+      pageTrail.appendChild(node);
+    });
+    header.querySelector('.gh-inner')?.after(pageTrail);
     const normalize = (value) => String(value).toLowerCase()
       .replaceAll('ي', 'ی')
       .replaceAll('ك', 'ک')
@@ -24,7 +71,6 @@
     const isArchive = Boolean(document.getElementById('filter-form') && document.getElementById('products'));
 
     /* ---------- مشخص کردن صفحهٔ فعلی در منو ---------- */
-    const path = location.pathname;
     let current = 'home';
     if (/\/shop\//.test(path)) current = 'shop';
     else if (/\/categories\//.test(path)) current = 'categories';
