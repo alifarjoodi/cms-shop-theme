@@ -201,6 +201,42 @@
   inset-inline-end: 0;
 }
 
+/* ---------- وضعیت ورود در منوی حساب کاربری ---------- */
+/* تک‌آیتم «ثبت نام / ورود» تا زمانی که کاربر وارد نشده */
+.gh-drop .gh-auth-link {
+  color: #fff;
+  background: rgba(109, 93, 246, .35);
+  font-weight: 600;
+}
+
+.gh-drop .gh-auth-link:hover { background: rgba(109, 93, 246, .55); }
+
+/* سلام کاربر پس از ورود */
+.gh-drop .gh-drop-user {
+  padding: 8px 12px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid var(--gh-line);
+  font-size: 12px;
+  color: var(--gh-muted);
+  white-space: nowrap;
+}
+
+/* خروج از حساب */
+.gh-drop .gh-logout-btn {
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  font-size: 13px;
+  text-align: start;
+  color: #ff8f8f;
+  transition: color .2s ease, background-color .2s ease;
+}
+
+.gh-drop .gh-logout-btn:hover { color: #ffb3b3; background: rgba(255, 107, 107, .12); }
+
+.gh-drop .gh-logout-btn:focus-visible { outline: 2px solid var(--gh-purple); outline-offset: 2px; }
+
 /* ---------- ردیف آیکون‌ها ---------- */
 .gh-actions {
   display: flex;

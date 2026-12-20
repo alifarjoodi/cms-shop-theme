@@ -39,6 +39,7 @@
     } else {
       const pages = [
         [/\/categories\//, 'دسته‌بندی‌ها'], [/\/account\//, 'حساب کاربری'],
+        [/\/login\//, 'ورود و ثبت نام'],
         [/\/checkout\//, 'تکمیل سفارش'], [/\/payment\//, 'پرداخت'],
         [/\/confirmation\//, 'تأیید سفارش'],
       ];
@@ -74,15 +75,17 @@
     let current = 'home';
     if (/\/shop\//.test(path)) current = 'shop';
     else if (/\/categories\//.test(path)) current = 'categories';
-    else if (/\/(account|checkout|payment|confirmation)\//.test(path)) current = '';
+    else if (/\/(account|checkout|payment|confirmation|login)\//.test(path)) current = '';
 
     header.querySelectorAll('.gh-nav-link[data-nav]').forEach((link) => {
       if (link.dataset.nav !== current) return;
       link.classList.add('is-active');
       link.setAttribute('aria-current', 'page');
     });
-    if (/\/account\//.test(path)) {
+    if (/\/(account|login)\//.test(path)) {
       header.querySelector('.account-link')?.classList.add('is-active');
+    }
+    if (/\/account\//.test(path)) {
       header.querySelector('#gh-drop-account [data-drop="account"]')?.setAttribute('aria-current', 'page');
     }
 
@@ -246,6 +249,71 @@
       event.preventDefault();
       window.dispatchEvent(new CustomEvent('sakaw:nav-action', { detail: { action: 'favorites' } }));
       closeDrops(null);
+    });
+
+    /* ---------- منوی حساب کاربری بر اساس وضعیت ورود ---------- */
+    // تا زمانی که کاربر وارد نشده، به‌جای فهرست حساب (علاقه مندی ها /
+    // حساب کاربری / سفارش ها) فقط یک آیتم «ثبت نام / ورود به حساب کاربری»
+    // زیر آیکون حساب نمایش داده می‌شود؛ پس از ورود از صفحهٔ login،
+    // همان فهرست کامل برمی‌گردد. وضعیت در حافظهٔ محلی مرورگر نگه داشته می‌شود.
+    const authDrop = header.querySelector('#gh-drop-account');
+    const authKey = 'sakaw-auth';
+
+    const readAuth = () => {
+      try {
+        const session = JSON.parse(localStorage.getItem(authKey) || 'null');
+        return session && typeof session === 'object' ? session : null;
+      } catch { return null; }
+    };
+
+    const faDigits = (value) => String(value).replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[digit]);
+
+    const renderAccountMenu = () => {
+      if (!authDrop) return;
+      authDrop.querySelectorAll('[data-auth-item]').forEach((node) => node.remove());
+      const links = [...authDrop.querySelectorAll('a')];
+      const user = readAuth();
+
+      if (!user) {
+        // حالت میهمان: پنهان‌کردن فهرست و نمایش تک‌آیتم ورود/ثبت‌نام
+        links.forEach((link) => { link.hidden = true; });
+        const loginLink = document.createElement('a');
+        loginLink.href = `${base}login/index.html`;
+        loginLink.className = 'gh-auth-link';
+        loginLink.setAttribute('data-auth-item', 'login');
+        loginLink.setAttribute('data-drop', 'auth');
+        if (/\/login\//.test(path)) loginLink.setAttribute('aria-current', 'page');
+        loginLink.textContent = 'ثبت نام / ورود به حساب کاربری';
+        authDrop.appendChild(loginLink);
+        return;
+      }
+
+      // حالت واردشده: فهرست کامل + سلام کاربر + خروج
+      links.forEach((link) => { link.hidden = false; });
+      const name = typeof user.name === 'string' ? user.name.trim() : '';
+      const phone = typeof user.phone === 'string' ? user.phone : '';
+      const greeting = document.createElement('span');
+      greeting.className = 'gh-drop-user';
+      greeting.setAttribute('data-auth-item', 'greeting');
+      greeting.textContent = name ? `سلام، ${name}` : phone ? `سلام، ${faDigits(phone)}` : 'حساب کاربری';
+      authDrop.prepend(greeting);
+
+      const logout = document.createElement('button');
+      logout.type = 'button';
+      logout.className = 'gh-logout-btn';
+      logout.setAttribute('data-auth-item', 'logout');
+      logout.textContent = 'خروج از حساب';
+      logout.addEventListener('click', () => {
+        try { localStorage.removeItem(authKey); } catch { /* حافظهٔ محلی اختیاری است */ }
+        renderAccountMenu();
+        closeDrops(null);
+      });
+      authDrop.appendChild(logout);
+    };
+
+    renderAccountMenu();
+    window.addEventListener('storage', (event) => {
+      if (event.key === authKey) renderAccountMenu();
     });
 
     /* ---------- نشان تعداد اقلام سبد خرید ---------- */

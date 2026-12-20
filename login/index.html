@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e20">
+  <meta name="description" content="ورود به حساب کاربری و ثبت نام با شماره تماس در فروشگاه ساکاو">
+  <title>ورود و ثبت نام | ساکاو</title>
+  <link rel="stylesheet" href="../header.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="../shop/products.js" defer></script>
+  <script src="../header.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-global-header>
+  <!-- ============ هدر یکپارچهٔ ساکاو (تمام صفحه‌ها) ============ -->
+  <header class="gh-header" id="header" data-base="../">
+    <div class="gh-inner">
+      <a class="gh-logo" href="../index.html" aria-label="ساکاو — صفحهٔ اصلی">
+        <span class="gh-logo-mark" aria-hidden="true">س</span>
+        <span class="gh-logo-word" dir="ltr">SAKAW<span class="gh-logo-dot">.</span></span>
+      </a>
+
+      <nav class="gh-nav" id="nav" aria-label="منوی اصلی">
+        <a class="gh-nav-link" href="../index.html" data-nav="home">خانه</a>
+        <a class="gh-nav-link" href="../shop/index.html" data-nav="shop">محصولات</a>
+        <a class="gh-nav-link" href="../categories/index.html" data-nav="categories">دسته بندی ها</a>
+        <div class="gh-nav-item">
+          <button type="button" class="gh-nav-link gh-drop-btn" aria-expanded="false" aria-controls="gh-drop-custom">سفارشی
+            <svg class="gh-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="gh-drop" id="gh-drop-custom">
+            <a href="../index.html#custom">طرح های آماده</a>
+            <a href="../index.html#design">طرح دلخواه شما</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="gh-actions">
+        <div class="gh-search-wrap">
+          <button class="icon-btn gh-search-btn" id="search-shortcut" type="button" aria-label="جستجو" aria-controls="global-search" aria-expanded="false" title="جستجو">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+          </button>
+          <div class="gh-search" id="global-search" hidden>
+            <form class="gh-search-form" role="search" action="../shop/index.html" method="get">
+              <svg class="gh-search-form-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+              <input class="gh-search-input" id="gh-search-input" type="search" name="q" placeholder="جستجوی محصول، رنگ یا دسته بندی..." aria-label="عبارت جستجو" autocomplete="off" />
+              <button class="gh-search-submit" type="submit">جستجو</button>
+              <button class="gh-search-close" type="button" aria-label="بستن جستجو">&times;</button>
+            </form>
+            <div class="gh-search-results" id="gh-search-results" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <a class="icon-btn header-cart" href="../shop/index.html?cart=1" aria-label="سبد خرید" title="سبد خرید">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l1 13H4L5 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="cart-count" data-cart-count hidden></span>
+        </a>
+        <div class="gh-nav-item gh-account">
+          <button class="icon-btn account-link gh-drop-btn" type="button" aria-label="حساب کاربری" title="حساب کاربری" aria-expanded="false" aria-controls="gh-drop-account">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+          </button>
+          <div class="gh-drop" id="gh-drop-account">
+            <a id="favorites-only" href="../shop/index.html?favorites=1">علاقه مندی ها</a>
+            <a href="../account/index.html" data-drop="account">حساب کاربری</a>
+            <a href="../account/index.html#orders" data-drop="orders">سفارش ها</a>
+          </div>
+        </div>
+        <button class="icon-btn burger" id="burger" type="button" aria-label="منو" aria-controls="nav" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page" id="main">
+    <header class="auth-head">
+      <p class="auth-eyebrow">حساب کاربری ساکاو</p>
+      <h1>ورود / ثبت نام</h1>
+      <p class="auth-sub">برای دسترسی به سفارش‌ها، علاقه‌مندی‌ها و تنظیمات حساب وارد شوید؛ اگر هنوز حساب ندارید، فقط با شماره موبایل ثبت نام کنید.</p>
+    </header>
+
+    <div class="auth-grid">
+      <!-- ================= ورود (کسانی که قبلاً ثبت نام کرده‌اند) ================= -->
+      <section class="auth-card" id="login" aria-labelledby="login-title" data-anim>
+        <div class="auth-card-head">
+          <span class="auth-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+          </span>
+          <div class="auth-card-copy">
+            <h2 id="login-title">ورود به حساب</h2>
+            <p>برای کسانی که قبلاً ثبت نام کرده‌اند</p>
+          </div>
+        </div>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="login-phone">شماره موبایل</label>
+            <input id="login-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required>
+          </div>
+          <div class="field">
+            <label for="login-password">رمز عبور</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="رمز عبور شما" required>
+          </div>
+          <p class="auth-error" id="login-error" role="alert" hidden></p>
+          <button class="auth-submit" type="submit">ورود به حساب کاربری</button>
+        </form>
+
+        <p class="auth-alt">حساب ندارید؟ <a href="#register">ثبت نام با شماره تماس</a></p>
+      </section>
+
+      <!-- ================= ثبت نام با شماره تماس ================= -->
+      <section class="auth-card auth-card-accent" id="register" aria-labelledby="register-title" data-anim>
+        <div class="auth-card-head">
+          <span class="auth-card-icon auth-card-icon-orange" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.1 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7l.4 2.8a2 2 0 0 1-.6 1.7L7.5 9.5a16 16 0 0 0 7 7l1.3-1.3a2 2 0 0 1 1.7-.6l2.8.4a2 2 0 0 1 1.7 1.9Z"/></svg>
+          </span>
+          <div class="auth-card-copy">
+            <h2 id="register-title">ثبت نام با شماره تماس</h2>
+            <p>شماره موبایل، کلید حساب شماست</p>
+          </div>
+        </div>
+
+        <form id="register-form" novalidate>
+          <div class="field">
+            <label for="reg-name">نام و نام خانوادگی <span class="opt">اختیاری</span></label>
+            <input id="reg-name" name="name" type="text" autocomplete="name" placeholder="مثلاً سارا محمدی">
+          </div>
+          <div class="field">
+            <label for="reg-phone">شماره تماس (موبایل)</label>
+            <input id="reg-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="reg-password">رمز عبور</label>
+              <input id="reg-password" name="password" type="password" autocomplete="new-password" placeholder="حداقل ۴ کاراکتر" required>
+            </div>
+            <div class="field">
+              <label for="reg-password2">تکرار رمز عبور</label>
+              <input id="reg-password2" name="password2" type="password" autocomplete="new-password" placeholder="دوباره وارد کنید" required>
+            </div>
+          </div>
+          <p class="auth-error" id="register-error" role="alert" hidden></p>
+          <button class="auth-submit auth-submit-orange" type="submit">ثبت نام و ورود</button>
+        </form>
+
+        <p class="auth-alt">قبلاً ثبت نام کرده‌اید؟ <a href="#login">ورود به حساب</a></p>
+      </section>
+    </div>
+
+    <p class="auth-demo-note">این صفحه نمایشی است؛ حساب‌ها فقط در حافظهٔ محلی همین مرورگر ذخیره می‌شوند و ورود امن سمت سرور در این نسخه پیاده‌سازی نشده است.</p>
+
+    <footer class="auth-footer">
+      <span>© تمامی حقوق این وب‌سایت برای ساکاو محفوظ است.</span>
+      <nav aria-label="منوی فوتر">
+        <a href="../index.html">خانه</a>
+        <a href="../categories/index.html">دسته‌بندی‌ها</a>
+        <a href="../shop/index.html">محصولات</a>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>
