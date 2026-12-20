@@ -68,12 +68,6 @@ h1 { font-size: clamp(2.1rem, 6vw, 4.5rem); font-weight: 900; letter-spacing: -.
 .result-count { margin-top: 12px; color: var(--muted); font-size: .99rem; }
 .archive-mark { display: flex; align-items: center; gap: 10px; color: var(--muted); letter-spacing: .19em; font-size: .68rem; font-weight: 650; padding-bottom: 5px; }
 .archive-mark span { height: 1px; width: 28px; background: var(--orange); opacity: .85; }
-.search-form { display: flex; gap: 13px; align-items: center; min-height: 63px; padding: 8px 14px 8px 9px; border-radius: 13px; border: 1px solid #38445a; background: var(--surface); box-shadow: 0 4px 16px #070b1426; }
-.search-form > svg { width: 22px; height: 22px; color: var(--muted); }
-.search-form input { flex: 1; min-width: 0; padding: 8px 0; border: 0; background: none; text-overflow: ellipsis; }
-.search-form input::placeholder { color: #b9c2d2; opacity: 1; }
-.search-form:focus-within { border-color: var(--orange); }
-.search-form input:focus { outline: none; }
 .primary { background: var(--orange); border: 1px solid transparent; color: #231408; font-weight: 800; padding: 9px 24px; }
 .primary:hover { background: #ffa365; }
 .catalog { margin-top: 36px; scroll-margin-top: 14px; }
@@ -183,9 +177,6 @@ summary svg { width: 15px; height: 15px; color: var(--muted); }
   .intro { padding-top: 25px; }
   .intro-text { margin-bottom: 19px; }
   .archive-mark { display: none; }
-  .search-form { min-height: 54px; gap: 8px; padding-inline-start: 9px; }
-  .search-form input { font-size: .84rem; }
-  .search-form .primary { padding: 7px 12px; font-size: .82rem; }
   .catalog { margin-top: 24px; }
   .toolbar { grid-template-columns: auto minmax(0, 1fr); gap: 9px; margin-bottom: 11px; }
   .filter-toggle { gap: 5px; height: 37px; padding: 0 8px; font-size: .82rem; }

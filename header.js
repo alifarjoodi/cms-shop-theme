@@ -21,7 +21,7 @@
 
     // صفحهٔ آرشیو محصولات، فرم فیلتر مخصوص خودش را دارد؛ در آن صفحه
     // جستجو به جای بارگذاری مجدد، همان صفحه را فیلتر میکند.
-    const isArchive = Boolean(document.getElementById('search-form') && document.getElementById('products'));
+    const isArchive = Boolean(document.getElementById('filter-form') && document.getElementById('products'));
 
     /* ---------- مشخص کردن صفحهٔ فعلی در منو ---------- */
     const path = location.pathname;
