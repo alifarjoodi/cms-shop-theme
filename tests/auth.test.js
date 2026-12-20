@@ -27,21 +27,21 @@ test('استایل آیتم‌های وضعیت ورود در header.css هست'
   assert.match(css, /\.gh-drop \.gh-logout-btn\s*\{/);
 });
 
-test('صفحهٔ ورود فقط بخش ثبت نام با شماره تماس دارد (کارت ورود حذف شده)', () => {
+test('از بخش ثبت نام می‌توان به فرم ورود رفت و دوباره برگشت', () => {
   const html = source('login/index.html');
   assert.ok(fs.existsSync(path.join(root, 'login/index.html')), 'login/index.html وجود ندارد');
-  // کارت ورود (فرم شماره موبایل + رمز عبور) حذف شده است
-  assert.doesNotMatch(html, /id="login"/);
-  assert.doesNotMatch(html, /<form id="login-form"/);
-  assert.doesNotMatch(html, /id="login-phone"/);
-  assert.doesNotMatch(html, /id="login-password"/);
-  assert.doesNotMatch(html, /برای کسانی که قبلاً ثبت نام کرده‌اند/);
-  // بخش ثبت نام با شماره تماس
   assert.match(html, /id="register"/);
   assert.match(html, /<form id="register-form"/);
   assert.match(html, /ثبت نام با شماره تماس/);
   assert.match(html, /id="reg-phone"[^>]*type="tel"/);
   assert.match(html, /id="reg-password2"/);
+  assert.match(html, /قبلاً ثبت نام کرده‌اید؟ <a href="\?mode=login">ورود به حساب کاربری<\/a>/);
+  assert.match(html, /id="login"[^>]*hidden/);
+  assert.match(html, /<form id="login-form"/);
+  assert.match(html, /id="login-phone"[^>]*type="tel"/);
+  assert.match(html, /id="login-password"/);
+  assert.match(html, /برای کسانی که قبلاً ثبت نام کرده‌اند/);
+  assert.match(html, /حساب ندارید؟ <a href="\?mode=register">ثبت نام با شماره تماس<\/a>/);
 });
 
 test('اسکریپت صفحهٔ ورود نشست sakaw-auth را می‌سازد و فهرست کاربران را نگه می‌دارد', () => {
@@ -56,6 +56,11 @@ test('اسکریپت صفحهٔ ورود نشست sakaw-auth را می‌ساز�
   assert.match(js, /location\.href = '\.\.\/account\/index\.html'/);
   // اگر قبلاً وارد شده باشد، دوباره به صفحهٔ حساب هدایت می‌شود
   assert.match(js, /location\.replace\('\.\.\/account\/index\.html'\)/);
+  // فرم ورود جداگانه با شماره و رمز، همان حساب محلی را احراز می‌کند
+  assert.match(js, /const loginMode = new URLSearchParams\(location\.search\)\.get\('mode'\) === 'login'/);
+  assert.match(js, /loginForm\?\.addEventListener\('submit'/);
+  assert.match(js, /user\.password !== password/);
+  assert.match(js, /signIn\(user, loginError\)/);
 });
 
 test('دکمهٔ خروج صفحهٔ حساب نشست را پاک می‌کند', () => {

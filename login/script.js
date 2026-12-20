@@ -12,6 +12,17 @@
 
   const registerForm = document.querySelector('#register-form');
   const registerError = document.querySelector('#register-error');
+  const loginForm = document.querySelector('#login-form');
+  const loginError = document.querySelector('#login-error');
+  const authPage = document.querySelector('.auth-page');
+  const registerSection = document.querySelector('#register');
+  const loginSection = document.querySelector('#login');
+
+  const loginMode = new URLSearchParams(location.search).get('mode') === 'login';
+  authPage?.classList.toggle('auth-login-mode', loginMode);
+  if (registerSection) registerSection.hidden = loginMode;
+  if (loginSection) loginSection.hidden = !loginMode;
+  if (loginMode) document.title = 'ورود به حساب | ساکاو';
 
   function readJson(key, fallback) {
     try {
@@ -51,14 +62,14 @@
     element.hidden = !message;
   }
 
-  function signIn(user) {
+  function signIn(user, errorElement = registerError) {
     const session = {
       phone: user.phone,
       name: typeof user.name === 'string' ? user.name : '',
       createdAt: new Date().toISOString(),
     };
     if (!writeJson(authKey, session)) {
-      showError(registerError, 'ذخیرهٔ حساب در حافظهٔ مرورگر در دسترس نیست؛ مرورگر را بررسی کنید.');
+      showError(errorElement, 'ذخیرهٔ حساب در حافظهٔ مرورگر در دسترس نیست؛ مرورگر را بررسی کنید.');
       return;
     }
     // پس از ورود، هدر سایت فهرست کامل حساب را نشان می‌دهد
@@ -114,5 +125,28 @@
     }
 
     signIn(user);
+  });
+
+  /* ---------- ورود با شماره تماس و رمز عبور ---------- */
+  loginForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    showError(loginError, '');
+
+    const phone = normalizePhone(loginForm.elements.phone.value);
+    const password = loginForm.elements.password.value;
+    if (!/^09\d{9}$/.test(phone)) {
+      showError(loginError, 'شماره موبایل معتبر وارد کنید؛ شماره باید با ۰۹ شروع شود و ۱۱ رقم باشد.');
+      loginForm.elements.phone.focus();
+      return;
+    }
+
+    const users = readJson(usersKey, []);
+    const user = (Array.isArray(users) ? users : []).find((item) => item && item.phone === phone);
+    if (!user || user.password !== password) {
+      showError(loginError, 'شماره موبایل یا رمز عبور اشتباه است.');
+      loginForm.elements.password.focus();
+      return;
+    }
+    signIn(user, loginError);
   });
 })();
