@@ -89,7 +89,7 @@ test('orders link in the account menu reaches the orders section of the account 
 });
 
 test('page links and step URLs do not rely on directory indexes', () => {
-  const files = ['index.html', 'account/index.html', 'categories/index.html', 'shop/index.html', 'shop/product.html', 'checkout/index.html', 'payment/index.html', 'confirmation/index.html'];
+  const files = ['index.html', 'account/index.html', 'categories/index.html', 'login/index.html', 'shop/index.html', 'shop/product.html', 'checkout/index.html', 'payment/index.html', 'confirmation/index.html'];
   for (const file of files) {
     const html = source(file).replace(/<!--[\s\S]*?-->/g, '');
     const links = html.matchAll(/(?:href|data-(?:cart|step)-url)="([^"]+)"/g);

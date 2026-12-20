@@ -9,6 +9,7 @@ const pages = [
   'index.html',
   'account/index.html',
   'categories/index.html',
+  'login/index.html',
   'shop/index.html',
   'shop/product.html',
   'checkout/index.html',

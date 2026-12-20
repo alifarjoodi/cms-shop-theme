@@ -3,6 +3,7 @@
 
   const profileStorageKey = 'sakaw-account-profile';
   const preferenceStorageKey = 'sakaw-account-preferences';
+  const authStorageKey = 'sakaw-auth';
   const defaults = {
     fullName: 'امیرحسین رضایی',
     phone: '۰۹۱۲۳۴۵۶۷۸۹',
@@ -58,6 +59,14 @@
   }
 
   if (form) {
+    // اگر کاربر از صفحهٔ ورود/ثبت‌نام وارد شده، نام و شمارهٔ نشست
+    // به‌عنوان پیش‌فرض نمایش داده می‌شود (مگر پروفایل قبلاً ذخیره شده باشد)
+    const session = readStorage(authStorageKey, null);
+    if (session && typeof session === 'object') {
+      const faDigits = (value) => String(value).replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[digit]);
+      if (typeof session.name === 'string' && session.name.trim()) defaults.fullName = session.name.trim();
+      if (typeof session.phone === 'string' && session.phone) defaults.phone = faDigits(session.phone);
+    }
     setProfile(readStorage(profileStorageKey, defaults));
 
     form.addEventListener('submit', (event) => {
@@ -125,6 +134,14 @@
       avatarFile.value = '';
     });
   }
+
+  // خروج از حساب: پاک‌کردن نشست و بازگشت به فروشگاه؛ آیکون حساب
+  // در هدر دوباره تک‌آیتم «ثبت نام / ورود به حساب کاربری» را نشان می‌دهد
+  document.querySelector('[data-logout]')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    try { localStorage.removeItem(authStorageKey); } catch { /* حافظهٔ محلی اختیاری است */ }
+    location.href = '../index.html';
+  });
 
   const navLinks = [...document.querySelectorAll('[data-nav-link]')];
   const accountNav = document.querySelector('.account-nav');
