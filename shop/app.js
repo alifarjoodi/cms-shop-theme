@@ -2,7 +2,6 @@ const items = window.SAKAW_PRODUCTS || [];
 const labels = window.SAKAW_LABELS || {};
 const $ = (id) => document.getElementById(id);
 const form = $('filter-form');
-const search = $('search');
 const filters = $('filters');
 const toggle = $('filter-toggle');
 const products = $('products');
@@ -119,18 +118,14 @@ products.addEventListener('click', (event) => {
   }
 });
 
-const searchTerms = () => search.value.trim().split(/\s+/).map(normalize).filter(Boolean);
-$('search-form').addEventListener('submit', (event) => {
-  event.preventDefault();
+// جستجوی سرچ بار هدر بدون باکس جستجوی داخل صفحه، روی همین متغیر اعمال میشود.
+let searchText = '';
+const searchTerms = () => searchText.trim().split(/\s+/).map(normalize).filter(Boolean);
+function applySearch(value) {
+  searchText = value;
   query = searchTerms();
   render();
-});
-search.addEventListener('input', () => {
-  if (!search.value && query.length) {
-    query = [];
-    render();
-  }
-});
+}
 
 function syncPrice(source) {
   const fromSlider = source === minRange || source === maxRange;
@@ -188,7 +183,7 @@ form.addEventListener('reset', () => {
   });
 });
 $('clear-results').addEventListener('click', () => {
-  search.value = '';
+  searchText = '';
   query = [];
   setFavoriteMode(false);
   form.reset();
@@ -205,9 +200,7 @@ $('grid-view').addEventListener('click', () => setView(false));
 
 // جستجوی هدر یکپارچه: در همان صفحه فیلتر میشود، بدون بارگذاری مجدد
 window.addEventListener('sakaw:global-search', (event) => {
-  search.value = String(event.detail?.query || '');
-  query = searchTerms();
-  render();
+  applySearch(String(event.detail?.query || ''));
   $('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
@@ -222,8 +215,8 @@ window.addEventListener('sakaw:nav-action', (event) => {
     if (!desktop.matches && !filters.hidden) showFilters(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } else if (action === 'search') {
-    search.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    search.focus({ preventScroll: true });
+    // باکس جستجوی داخل صفحه حذف شده؛ آیکون جستجوی هدر باز میشود.
+    $('search-shortcut')?.click();
   } else if (action === 'favorites') {
     setFavoriteMode(!favoriteMode);
     render();
@@ -245,7 +238,7 @@ if (params.get('filters') === 'open') showFilters(true);
 
 // عبارت جستجوی ارسالشده از سرچ بار هدر (?q=…)
 const headerQuery = params.get('q');
-if (headerQuery) search.value = headerQuery;
+if (headerQuery) searchText = headerQuery;
 
 query = searchTerms();
 syncPrice();
@@ -253,5 +246,5 @@ render();
 emitUiSync();
 
 if (params.get('search') === '1') {
-  requestAnimationFrame(() => search.focus());
+  requestAnimationFrame(() => $('search-shortcut')?.click());
 }
